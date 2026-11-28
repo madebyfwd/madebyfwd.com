@@ -320,7 +320,7 @@ section { margin-bottom: 4.5rem; }
 .app .ghost {
   position: absolute;
   right: -0.75rem;
-  bottom: -0.75rem;
+  top: -0.75rem;
   width: 8rem;
   height: 8rem;
   color: var(--fg);
