@@ -548,15 +548,15 @@ section { margin-bottom: 4.5rem; }
   position: fixed;
   z-index: 50;
   left: 50%;
-  bottom: 1rem;
+  bottom: 2rem;
   transform: translateX(-50%);
   width: min(60rem, calc(100% - 2rem));
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 2rem;
-  padding: 0.85rem 3rem 0.85rem 1.5rem;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 3rem 0.9rem 1.1rem;
   background: #3a3a3a;
   color: #f5f5f5;
   border-radius: var(--radius);
@@ -564,12 +564,43 @@ section { margin-bottom: 4.5rem; }
 }
 @media (prefers-color-scheme: dark) {
   .signup { background: #2a2a2a; box-shadow: 0 0 0 1px rgb(163 230 53 / 0.35), 0 10px 30px rgb(0 0 0 / 0.5); }
+  .signup-icon::after { animation: none; box-shadow: 0 0 0 2px #2a2a2a; }
 }
-body:has(.signup:not([hidden])) { padding-bottom: 7rem; }
+body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 .signup-short { display: none; }
 .signup[hidden] { display: none; }
 .signup-text { flex: 1 1 22rem; }
-.signup-text .pill { margin-left: 0.25rem; vertical-align: 0.1em; background: rgb(245 245 245 / 0.14); color: #f5f5f5; }
+.signup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.signup-text .pill { background: rgb(245 245 245 / 0.14); color: #f5f5f5; }
+.signup-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--lime);
+  color: #0a0a0a;
+}
+.signup-icon .icon { width: 1.3rem; height: 1.3rem; }
+.signup-icon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 2px #3a3a3a;
+  animation: signup-ping 2s ease-out infinite;
+}
+@keyframes signup-ping {
+  0% { box-shadow: 0 0 0 2px #3a3a3a, 0 0 0 2px rgb(22 163 74 / 0.6); }
+  70%, 100% { box-shadow: 0 0 0 2px #3a3a3a, 0 0 0 9px rgb(22 163 74 / 0); }
+}
+@media (prefers-reduced-motion: reduce) { .signup-icon::after { animation: none; } }
 .signup-text p { margin: 0; font-size: 0.95rem; color: #d4d4d4; }
 .signup-text strong { color: #f5f5f5; }
 .signup-form { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 0 1 24rem; }
@@ -619,14 +650,17 @@ body:has(.signup:not([hidden])) { padding-bottom: 7rem; }
 }
 .signup-close:hover { color: #f5f5f5; background: rgb(245 245 245 / 0.1); }
 @media (max-width: 520px) {
-  .signup { bottom: 0.5rem; width: calc(100% - 1rem); gap: 0.5rem; padding: 0.7rem 2.5rem 0.7rem 0.9rem; }
+  .signup { bottom: 1rem; width: calc(100% - 1rem); gap: 0.5rem 0.75rem; padding: 0.7rem 2.5rem 0.7rem 0.8rem; }
+  .signup-icon { width: 2.25rem; height: 2.25rem; }
+  .signup-icon .icon { width: 1.1rem; height: 1.1rem; }
   .signup-long { display: none; }
   .signup-short { display: inline; }
   .signup-text .pill { display: none; }
+  .signup-text { flex: 1 1 0; min-width: 0; }
   .signup-text p { font-size: 0.9rem; }
   .signup-form { flex-basis: 100%; }
   .signup-form input[type="email"] { flex-basis: 8rem; padding: 0.45rem 0.85rem; font-size: 0.9rem; }
   .signup-form button { padding: 0.45rem 0.95rem; font-size: 0.9rem; }
   .signup-close { top: 0.3rem; right: 0.3rem; }
-  body:has(.signup:not([hidden])) { padding-bottom: 8rem; }
+  body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 }
