@@ -551,18 +551,18 @@ section { margin-bottom: 4.5rem; }
   align-items: center;
   justify-content: space-between;
   gap: 1rem 2rem;
-  padding: 1.25rem 3rem 1.25rem 1.5rem;
-  background: #0a0a0a;
+  padding: 1rem 3rem 1rem 1.5rem;
+  background: #3a3a3a;
   color: #f5f5f5;
   border-radius: var(--radius);
 }
 @media (prefers-color-scheme: dark) {
-  .signup { background: #1f1f1f; box-shadow: 0 0 0 1px rgb(163 230 53 / 0.35); }
+  .signup { background: #2a2a2a; box-shadow: 0 0 0 1px rgb(163 230 53 / 0.35); }
 }
 .signup[hidden] { display: none; }
-.signup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; flex: 1 1 22rem; }
-.signup-text .pill { background: rgb(245 245 245 / 0.12); color: #f5f5f5; }
-.signup-text p { margin: 0; font-size: 0.95rem; color: #a3a3a3; }
+.signup-text { flex: 1 1 22rem; }
+.signup-text .pill { margin-left: 0.25rem; vertical-align: 0.1em; background: rgb(245 245 245 / 0.14); color: #f5f5f5; }
+.signup-text p { margin: 0; font-size: 0.95rem; color: #d4d4d4; }
 .signup-text strong { color: #f5f5f5; }
 .signup-form { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 0 1 24rem; }
 .signup-form input[type="email"] {
