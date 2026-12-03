@@ -537,3 +537,77 @@ section { margin-bottom: 4.5rem; }
 .gh-card:not(.gh-ready) .gh-legend { visibility: hidden; }
 .gh-card:not(.gh-ready) .gh-scroll { min-height: 8rem; }
 .gh-card.gh-failed .gh-total span::after { content: " — see them on GitHub ↗"; }
+
+/* ---------- newsletter signup ---------- */
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.signup {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+  padding: 0.85rem 3rem 0.85rem 1.25rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.signup[hidden] { display: none; }
+.signup-text { display: flex; align-items: center; gap: 0.75rem; flex: 1 1 22rem; }
+.signup-text p { margin: 0; font-size: 0.95rem; color: var(--muted); }
+.signup-text strong { color: var(--fg); }
+.signup-form { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 0 1 24rem; }
+.signup-form input[type="email"] {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--fg);
+  background: var(--bg);
+  border: 0;
+  box-shadow: 0 0 0 1px var(--line-strong);
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+}
+.signup-form input[type="email"]:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.signup-form button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  background: var(--lime);
+  color: #0a0a0a;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+}
+.signup-form button:hover { filter: brightness(1.05); }
+.signup-form button:disabled { opacity: 0.6; cursor: wait; }
+.signup-msg { flex-basis: 100%; margin: 0; font-size: 0.85rem; color: var(--muted); }
+.signup-msg:empty { display: none; }
+.signup-msg.ok { color: var(--brand); font-weight: 600; }
+.signup-close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.signup-close:hover { color: var(--fg); background: var(--soft); }
+@media (max-width: 520px) {
+  .signup-text { align-items: flex-start; }
+  .signup-form { flex-basis: 100%; }
+  .signup-form input[type="email"] { flex-basis: 8rem; }
+}

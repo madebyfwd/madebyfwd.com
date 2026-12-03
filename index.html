@@ -46,6 +46,22 @@
 
 <div class="wrap">
 
+  <!-- Newsletter: posts to the madebyfwd newsletter on updates.madebyfwd.com (newsletter.js). -->
+  <aside class="signup" id="signup" aria-label="Weekly updates">
+    <div class="signup-text">
+      <span class="pill live"><span class="dot"></span>Weekly</span>
+      <p><strong>Follow along.</strong> What we shipped this week, what's next, and how many people use our apps.</p>
+    </div>
+    <form class="signup-form" data-form="6b10ba3afbe6a3546c53776a" novalidate>
+      <label class="sr-only" for="signup-email">Email</label>
+      <input id="signup-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Subscribe</button>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+    </form>
+    <button class="signup-close" type="button" aria-label="Hide">&times;</button>
+  </aside>
+
   <header class="site-header">
     <a class="wordmark" href="/">
       <b>madeby<span>fwd</span></b>
@@ -384,5 +400,6 @@
 
 </div>
 <script src="activity.js" defer></script>
+<script src="newsletter.js" defer></script>
 </body>
 </html>
