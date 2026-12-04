@@ -1,6 +1,6 @@
 # madebyfwd.com
 
-Portfolio of apps by **fwdworks** (fwdworks.io). Plain static site: no build step.
+Portfolio of apps by **fwdworks**. Plain static site: no build step.
 
 - `index.html` holds the whole page. Each app is one `<a class="app">` block; copy one to add an app.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).
