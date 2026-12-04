@@ -17,17 +17,21 @@
 .cta a.fine { color: var(--fg); text-underline-offset: 0.2em; }
 .at-hero .hand { font-size: 1.4rem; margin: 1.25rem 0 0; }
 
-/* store-release sign-up: under the hero on phones, top right beside the app logo on wide screens */
-.at-signup { display: grid; gap: 0.6rem; max-width: 30rem; }
-.at-signup-line { margin: 0; font-size: 0.9rem; font-weight: 600; }
-.at-signup-line small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
-.at-signup .quick-signup { margin: 0; }
+/* store-release sign-up: one compact row. Top right beside the app logo on wide screens, under the hero on phones. */
+.at-signup { max-width: 24rem; }
+.at-signup .quick-signup { margin: 0; flex-wrap: nowrap; gap: 0.4rem; }
+.at-signup .signup-icon { width: 2.1rem; height: 2.1rem; }
+.at-signup .signup-icon .icon { width: 1rem; height: 1rem; }
+.at-signup input[type="email"] { font-size: 0.85rem; padding: 0.4rem 0.85rem; flex-basis: 9rem; }
+.at-signup button { font-size: 0.85rem; padding: 0.4rem 0.9rem; }
+.at-signup .signup-msg { flex-basis: auto; }
 @media (min-width: 900px) {
   .at-hero { position: relative; }
-  .at-signup { position: absolute; top: 3rem; right: 0; width: 27rem; justify-items: end; text-align: right; }
-  .at-signup .quick-signup { width: 100%; flex-wrap: nowrap; }
-  .at-signup .signup-msg { position: absolute; top: 100%; right: 0; margin-top: 0.4rem; }
+  .at-signup { position: absolute; top: calc(3rem + 0.55rem); right: 0; width: 22rem; }
+  .at-signup .signup-msg { position: absolute; top: 100%; right: 0; margin-top: 0.4rem; text-align: right; }
 }
+@media (max-width: 899px) { .at-signup .quick-signup { flex-wrap: wrap; } .at-signup .signup-msg { flex-basis: 100%; } }
+
 
 /* ---------- features ---------- */
 .features { display: grid; gap: 1rem; }
