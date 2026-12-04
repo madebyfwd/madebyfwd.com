@@ -20,6 +20,7 @@
 /* store-release sign-up: under the hero on phones, top right beside the app logo on wide screens */
 .at-signup { display: grid; gap: 0.6rem; max-width: 30rem; }
 .at-signup-line { margin: 0; font-size: 0.9rem; font-weight: 600; }
+.at-signup-line small { display: block; font-size: 0.8rem; font-weight: 400; color: var(--muted); }
 .at-signup .quick-signup { margin: 0; }
 @media (min-width: 900px) {
   .at-hero { position: relative; }
