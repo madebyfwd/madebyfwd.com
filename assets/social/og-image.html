@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!-- Source for og-image.png (1200x630), the link preview image for madebyfwd.com. Render with headless Chrome:
+     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=og-image.png og-image.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@500&family=Plus+Jakarta+Sans:wght@800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: "Plus Jakarta Sans", sans-serif; }
+  .grid { position: absolute; inset: 0 0 0 auto; width: 300px; display: grid;
+    grid-template-columns: repeat(10, 24px); grid-auto-rows: 24px; gap: 4px; padding: 6px; justify-content: end;
+    -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 75%); mask-image: linear-gradient(to right, transparent 5%, #000 75%); }
+  .grid i { border-radius: 3px; background: #a3e635; }
+  .content { position: absolute; left: 88px; top: 88px; bottom: 80px; display: flex; flex-direction: column; }
+  .mark { display: flex; align-items: center; gap: 2px; color: #a3e635; font-weight: 800; font-size: 84px; letter-spacing: -0.04em; line-height: 1; }
+  .mark svg { width: 58px; height: 58px; margin-top: 12px; }
+  h1 { margin: auto 0 0; font-size: 76px; line-height: 1.05; letter-spacing: -0.04em; font-weight: 800; }
+  h1 em { font-style: normal; color: #0a0a0a; background: #a3e635; padding: 0 10px; border-radius: 6px; }
+  .hand { margin: 22px 0 0; font-family: "Caveat Brush", cursive; font-size: 38px; color: #a3e635; }
+  .url { position: absolute; right: 88px; bottom: 80px; font-family: Inter, sans-serif; font-weight: 500; font-size: 26px; color: #a1a1aa; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="grid" id="grid"></div>
+  <div class="content">
+    <div class="mark">fwd<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+    <h1>We build software<br><em>worth using.</em></h1>
+    <p class="hand">A dozen ideas, all moving forward →</p>
+  </div>
+</div>
+<script>
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const grid = document.getElementById("grid");
+  for (let i = 0; i < 10 * 22; i++) {
+    const cell = document.createElement("i"); const r = rnd();
+    cell.style.opacity = r > 0.9 ? 0.85 : r > 0.75 ? 0.45 : r > 0.5 ? 0.16 : 0.06;
+    grid.appendChild(cell);
+  }
+</script>
+</body>
+</html>
