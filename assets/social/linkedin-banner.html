@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Source for linkedin-banner.png (1584x396). Render with headless Chrome:
+     chrome --headless --hide-scrollbars --window-size=1584,396 --force-device-scale-factor=2 --screenshot=linkedin-banner@2x.png linkedin-banner.html
+     The left third stays empty: LinkedIn puts the profile photo over the bottom-left. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Plus+Jakarta+Sans:wght@800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  .banner {
+    position: relative; width: 1584px; height: 396px; overflow: hidden;
+    background: #0a0a0a; color: #fafafa;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+  .grid { position: absolute; inset: 0 0 0 auto; width: 340px; display: grid;
+    grid-template-columns: repeat(11, 24px); grid-auto-rows: 24px; gap: 4px; padding: 6px; justify-content: end;
+    -webkit-mask-image: linear-gradient(to right, transparent 10%, #000 70%); mask-image: linear-gradient(to right, transparent 10%, #000 70%); }
+  .grid i { border-radius: 3px; background: #a3e635; }
+  .content { position: absolute; left: 500px; top: 0; bottom: 0; display: flex; align-items: center; gap: 48px; }
+  .mark { display: flex; align-items: center; gap: 2px; color: #a3e635; font-weight: 800; font-size: 104px; letter-spacing: -0.04em; line-height: 1; }
+  .mark svg { width: 72px; height: 72px; margin-top: 16px; }
+  h1 { margin: 0; font-size: 46px; line-height: 1.12; letter-spacing: -0.035em; font-weight: 800; }
+  h1 em { font-style: normal; color: #a3e635; }
+  .hand { margin: 18px 0 0; font-family: "Caveat Brush", cursive; font-size: 30px; color: #a3e635; }
+</style>
+</head>
+<body>
+<div class="banner">
+  <div class="grid" id="grid"></div>
+  <div class="content">
+    <div class="mark">fwd<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+    <div>
+      <h1>Apps built by one founder<br>and a crew of <em>AI agents</em>.</h1>
+      <p class="hand">Building in the open, every week →</p>
+    </div>
+  </div>
+</div>
+<script>
+  // Fixed seed so every render matches.
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const grid = document.getElementById("grid");
+  for (let i = 0; i < 11 * 14; i++) {
+    const cell = document.createElement("i"); const r = rnd();
+    cell.style.opacity = r > 0.9 ? 0.85 : r > 0.75 ? 0.45 : r > 0.5 ? 0.16 : 0.06;
+    grid.appendChild(cell);
+  }
+</script>
+</body>
+</html>
