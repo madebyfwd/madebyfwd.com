@@ -150,7 +150,6 @@ img { display: block; }
   letter-spacing: -0.03em;
 }
 .wordmark b span { color: var(--brand); }
-.wordmark small { font-size: 0.8rem; color: var(--muted); }
 
 .site-header nav { display: flex; gap: 1.25rem; font-size: 0.95rem; font-weight: 500; }
 .site-header nav a { text-decoration: none; color: var(--muted); }
@@ -420,7 +419,6 @@ section { margin-bottom: 4.5rem; }
 .site-footer a { color: var(--fg); }
 
 @media (max-width: 520px) {
-  .wordmark small { display: none; }
   .site-header nav { gap: 1rem; white-space: nowrap; }
 }
 
