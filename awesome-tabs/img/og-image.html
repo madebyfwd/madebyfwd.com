@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- Source for og-image.png (1200x630), the link preview image for /awesome-tabs/. Render with headless Chrome:
+     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=og-image.png og-image.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@500;600&family=Plus+Jakarta+Sans:wght@800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #fafafa; color: #0a0a0a; font-family: Inter, sans-serif; }
+  .content { position: absolute; left: 80px; top: 76px; bottom: 76px; width: 600px; display: flex; flex-direction: column; }
+  .app { display: flex; align-items: center; gap: 18px; }
+  .logo { width: 76px; height: 76px; border-radius: 18px; background: #fff; border: 1px solid rgb(10 10 10 / 0.1); display: grid; place-items: center; }
+  .logo img { width: 52px; height: 52px; }
+  .name { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 36px; letter-spacing: -0.03em; }
+  .sub { font-weight: 500; font-size: 21px; color: #737373; margin-top: 2px; }
+  h1 { margin: auto 0 0; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 76px; line-height: 1.04; letter-spacing: -0.045em; }
+  .marker { background: linear-gradient(transparent 55%, rgb(163 230 53 / 0.7) 55%, rgb(163 230 53 / 0.7) 92%, transparent 92%); padding: 0 6px; margin: 0 -6px; }
+  .hand { margin: 24px 0 0; font-family: "Caveat Brush", cursive; font-size: 36px; color: #16a34a; }
+  .shot { position: absolute; left: 700px; top: 64px; width: 440px; border-radius: 20px; background: #fff; border: 1px solid rgb(10 10 10 / 0.1);
+    box-shadow: 0 24px 60px rgb(10 10 10 / 0.12); overflow: hidden; }
+  .shot img { display: block; width: 100%; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="content">
+    <div class="app">
+      <div class="logo"><img src="../../assets/logos/awesome-tabs.png" alt=""></div>
+      <div>
+        <div class="name">Awesome Tabs</div>
+        <div class="sub">Vertical tabs for Chrome · Free</div>
+      </div>
+    </div>
+    <h1>Too many tabs?<br><span class="marker">Solved.</span></h1>
+    <p class="hand">Auto groups, autosave, sleeping tabs →</p>
+  </div>
+  <div class="shot"><img src="group.png" alt=""></div>
+</div>
+</body>
+</html>
