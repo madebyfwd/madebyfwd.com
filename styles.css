@@ -38,7 +38,7 @@
 
 * { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
@@ -130,6 +130,11 @@ img { display: block; }
 
 /* ---------- header ---------- */
 
+/* App icons banner at the very top, full width. Its ground is the page colour, so it blends in. When there's not
+   enough room it crops from the top, so the bottom row of icons always shows whole. */
+.top-banner { display: block; }
+.top-banner img { display: block; width: 100%; height: clamp(115px, 22.5vw, 330px); object-fit: cover; object-position: 50% 100%; }
+
 .site-header {
   display: flex;
   align-items: center;
@@ -197,10 +202,6 @@ img { display: block; }
 .hero-links span { color: var(--muted); }
 
 /* ---------- figure strip ---------- */
-
-/* Full-width strip of app icons between the hero and the figures. On phones it keeps its height and shows the middle. */
-.apps-band { display: block; width: 100vw; margin: 0 0 3rem calc(50% - 50vw); background: #0a0a0a; overflow: hidden; }
-.apps-band img { display: block; width: 100%; height: clamp(150px, 25vw, 400px); object-fit: cover; object-position: 50% 50%; }
 
 .figures {
   display: grid;
