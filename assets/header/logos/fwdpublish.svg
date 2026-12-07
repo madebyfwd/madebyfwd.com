@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <path d="M60 1.5 L70.05 9.49 L82.39 5.95 L88.61 17.18 L101.37 18.63 L102.82 31.39 L114.05 37.61 L110.51 49.95 L118.5 60 L110.51 70.05 L114.05 82.39 L102.82 88.61 L101.37 101.37 L88.61 102.82 L82.39 114.05 L70.05 110.51 L60 118.5 L49.95 110.51 L37.61 114.05 L31.39 102.82 L18.63 101.37 L17.18 88.61 L5.95 82.39 L9.49 70.05 L1.5 60 L9.49 49.95 L5.95 37.61 L17.18 31.39 L18.63 18.63 L31.39 17.18 L37.61 5.95 L49.95 9.49 Z" fill="#9D174D" stroke="#9D174D" stroke-width="2" stroke-linejoin="round"/>
+  <g transform="translate(-2 -3)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 42 H72 M34 56 H62" stroke="#FFFFFF" stroke-width="8"/>
+    <path d="M34 72 H90 M78 60 L90 72 L78 84" stroke="#FACC15" stroke-width="10"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!-- Header banner for madebyfwd.com, light and dark (add #dark to the URL). Same layout as ~/Dev/socials/profile-cover/cover-dark-notext.html.
+     chrome --headless --hide-scrollbars --allow-file-access-from-files --window-size=1584,396 --force-device-scale-factor=2 --screenshot=light@2x.png "file://$PWD/header-banner.html" (and #dark for dark@2x.png), then ffmpeg -i light@2x.png -vf scale=2400:-1 -q:v 4 ../header-light.jpg -->
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0}
+  .c{position:relative;width:1584px;height:396px;overflow:hidden;
+     background:radial-gradient(ellipse 800px 380px at 50% 40%, rgb(163 230 53 / .12), transparent 70%), #fafafa}
+  .dark .c{background:radial-gradient(ellipse 800px 380px at 50% 40%, rgb(163 230 53 / .12), transparent 70%), #0c0c0c}
+  .t{position:absolute;transform-style:preserve-3d}
+  .t img.png{border-radius:22%}
+  .t img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden}
+</style></head><body>
+<div class="c" id="c"></div>
+<script>if (location.hash === "#dark") document.documentElement.className = "dark";</script>
+<script>
+// [file, left, top, size, rotateX, rotateY, rotateZ]
+const tiles = [
+  ["wmojito",        -45,  -30, 175,  38, -22,  14],
+  ["fwdbuilder",     165,  -45, 170,  32,  26, -12],
+  ["fwdvoyage",      360,   60, 175,  40, -20,  16],
+  ["iesto.png",      525,  -60, 160,  30,  28,  -8],
+  ["fwdpublish",     520,  215, 170,  38,  22, -16],
+  [location.hash === "#dark" ? "madebyfwd-lime" : "madebyfwd", 690,   85, 200,  30,  30,  12],
+  ["fwdsignal.png",  905,  -50, 170,  34, -26,  10],
+  ["fwdhomestudio",  905,  215, 165,  36,  24, -14],
+  ["fwdbooks",      1080,   95, 185,  32, -28,   9],
+  ["fwdtable",      1260,  -50, 165,  36,  24, -12],
+  ["awesome-tabs",  1410,  105, 205,  30, -26,  14],
+];
+const c = document.getElementById("c");
+for (const [f, x, y, s, rx, ry, rz] of tiles) {
+  const t = document.createElement("div");
+  t.className = "t";
+  Object.assign(t.style, { left: x + "px", top: y + "px", width: s + "px", height: s + "px",
+    transform: `perspective(1400px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)` });
+  const depth = Math.round(s * 0.14), n = depth;   // one layer per px of thickness
+  for (let i = n; i >= 0; i--) {
+    const img = document.createElement("img");
+    if (f.endsWith('.png')) img.className = 'png';
+    img.src = `logos/${f.includes('.') ? f : f + '.svg'}`;
+    img.style.transform = `translateZ(${-i}px)`;
+    if (i > 0) {
+      const b = 0.58 + 0.27 * (1 - i / n);
+      img.style.filter = i === n ? `brightness(${b}) drop-shadow(0 28px 26px rgb(0 0 0 / ${location.hash === "#dark" ? .55 : .2}))` : `brightness(${b}) saturate(1.1)`;
+    }
+    t.appendChild(img);
+  }
+  c.appendChild(t);
+}
+</script></body></html>
