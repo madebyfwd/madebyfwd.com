@@ -384,6 +384,7 @@ section { margin-bottom: 4.5rem; }
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 @media (min-width: 768px) {
   .contact { padding: 2.75rem; flex-direction: row; align-items: center; justify-content: space-between; }
@@ -412,7 +413,7 @@ section { margin-bottom: 4.5rem; }
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 2rem 0 3rem;
+  padding: 0 0 1.75rem;
   font-size: 0.85rem;
   color: var(--muted);
 }
@@ -420,7 +421,7 @@ section { margin-bottom: 4.5rem; }
 
 /* App icons banner closing the page, full width and whole; on phones it keeps a minimum height and shows the middle.
    When the sign-up bar is open, the body gets padding at the bottom: the banner's dark ground fills it. */
-.apps-banner { display: block; background: #0c0c0c; margin-top: 1rem; }
+.apps-banner { display: block; background: #0c0c0c; }
 .apps-banner img { display: block; width: 100%; height: auto; min-height: 140px; object-fit: cover; }
 body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bottom: 9rem; }
 
