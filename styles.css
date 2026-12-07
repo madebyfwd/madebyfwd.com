@@ -130,11 +130,6 @@ img { display: block; }
 
 /* ---------- header ---------- */
 
-/* App icons banner at the very top, full width. Its ground is the page colour, so it blends in. When there's not
-   enough room it crops from the top, so the bottom row of icons always shows whole. */
-.top-banner { display: block; }
-.top-banner img { display: block; width: 100%; height: clamp(115px, 22.5vw, 330px); object-fit: cover; object-position: 50% 100%; }
-
 .site-header {
   display: flex;
   align-items: center;
@@ -422,6 +417,12 @@ section { margin-bottom: 4.5rem; }
   color: var(--muted);
 }
 .site-footer a { color: var(--fg); }
+
+/* App icons banner closing the page, full width and whole; on phones it keeps a minimum height and shows the middle.
+   When the sign-up bar is open, the body gets padding at the bottom: the banner's dark ground fills it. */
+.apps-banner { display: block; background: #0c0c0c; margin-top: 1rem; }
+.apps-banner img { display: block; width: 100%; height: auto; min-height: 140px; object-fit: cover; }
+body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bottom: 9rem; }
 
 @media (max-width: 520px) {
   .site-header nav { gap: 1rem; white-space: nowrap; }

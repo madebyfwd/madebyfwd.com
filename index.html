@@ -50,14 +50,6 @@
   </defs>
 </svg>
 
-<!-- App icons banner. Source: assets/header/header-banner.html (render command inside). -->
-<picture class="top-banner">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark-1200.jpg 1200w, assets/header-dark.jpg 2400w" sizes="100vw">
-  <img src="assets/header-light.jpg" srcset="assets/header-light-1200.jpg 1200w, assets/header-light.jpg 2400w" sizes="100vw"
-    alt="The app icons of wmojito, fwdbuilder, iesto, FwdVoyage, FwdPublish, FWD Signal, FwdHome Studio, fwdbooks, FwdTable and Awesome Tabs around the fwd arrow"
-    width="2400" height="600" fetchpriority="high">
-</picture>
-
 <div class="wrap">
 
   <header class="site-header">
@@ -397,6 +389,13 @@
   </footer>
 
 </div>
+
+<!-- App icons banner closing the page. Source: assets/apps-banner/apps-banner.html (render command inside). -->
+<a class="apps-banner" href="#apps" aria-label="Back to our apps">
+  <img src="assets/apps-banner.jpg" srcset="assets/apps-banner-1200.jpg 1200w, assets/apps-banner.jpg 2400w" sizes="100vw"
+    alt="The app icons of wmojito, fwdbuilder, iesto, FwdVoyage, FwdPublish, FWD Signal, FwdHome Studio, fwdbooks, FwdTable and Awesome Tabs around the fwd arrow"
+    width="2400" height="600" loading="lazy">
+</a>
   <!-- Newsletter: posts to the madebyfwd newsletter on updates.madebyfwd.com (newsletter.js). -->
   <aside class="signup" id="signup" aria-label="Weekly updates">
     <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
