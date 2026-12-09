@@ -135,3 +135,7 @@
 .dl-skip, .dl-close { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
 .dl-skip:hover, .dl-close:hover { color: var(--fg); }
 .dl-close { position: absolute; top: 0.6rem; right: 0.8rem; font-size: 1.5rem; line-height: 1; }
+
+/* "New in 1.1" next to a section's eyebrow */
+.new-tag { display: inline-block; margin-left: 0.4rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--lime); color: #0a0a0a;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none; vertical-align: 0.1em; }
