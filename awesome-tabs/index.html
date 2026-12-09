@@ -78,7 +78,7 @@
           replace the #install section with the store steps, and change the "Coming to Chrome" pill
           (here and on the home page) to: <span class="pill live"><span class="dot"></span>Live</span>
         -->
-        <a class="btn" href="/awesome-tabs/awesome-tabs-1.0.0.zip" download>Download for Chrome <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="/awesome-tabs/awesome-tabs-1.0.0.zip" download data-download>Download for Chrome <svg class="icon"><use href="#i-arrow"/></svg></a>
         <a class="fine" href="#install">How to install ↓</a>
         <span class="fine">Free · Version 1.0.0 · Chrome 121 or later</span>
       </div>
@@ -191,7 +191,7 @@
       After that there's nothing to set up: grouping, autosave and sleep are already on.
     </p>
     <ol class="steps four">
-      <li><b>1</b><span><strong><a href="/awesome-tabs/awesome-tabs-1.0.0.zip" download>Download the zip</a></strong> and unzip it. Put the folder somewhere it can stay, like Documents: Chrome runs it from there.</span></li>
+      <li><b>1</b><span><strong><a href="/awesome-tabs/awesome-tabs-1.0.0.zip" download data-download>Download the zip</a></strong> and unzip it. Put the folder somewhere it can stay, like Documents: Chrome runs it from there.</span></li>
       <li><b>2</b><span><strong>Open <code>chrome://extensions</code></strong> (paste it in the address bar) and turn on <strong>Developer mode</strong>, top right.</span></li>
       <li><b>3</b><span><strong>Click Load unpacked</strong> and pick the unzipped folder.</span></li>
       <li><b>4</b><span><strong>Pin the icon</strong> from the puzzle menu, or press Alt+Shift+T.</span></li>
@@ -244,6 +244,49 @@
   </footer>
 
 </div>
+  <!-- After a download starts (the download isn't held up): ask for the newsletter. Not shown again once
+       someone signs up on this browser. Uses the same form and list as the hero (/newsletter.js). -->
+  <dialog class="dl-prompt" id="dl-prompt" aria-labelledby="dl-title">
+    <button class="dl-close" type="button" aria-label="Close" data-close>×</button>
+    <p class="dl-kicker">Your download has started</p>
+    <h2 id="dl-title">Awesome Tabs is free. Mind signing up?</h2>
+    <p class="dl-text">Then I know you're using it, and I can email you when a new version is out. Updates are by hand for now, so it's the easiest way to hear about them.</p>
+    <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
+      <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+      <label class="sr-only" for="dl-email">Email</label>
+      <input id="dl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+      <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit">Sign up</button>
+      <p class="signup-msg" role="status" aria-live="polite"></p>
+    </form>
+    <p class="dl-fine">The madebyfwd newsletter · Unsubscribe anytime · <a href="/awesome-tabs/privacy/">Privacy</a></p>
+    <div class="dl-actions">
+      <a href="#install" data-close>How to install ↓</a>
+      <button type="button" class="dl-skip" data-close>No thanks</button>
+    </div>
+  </dialog>
+  <script>
+    (function () {
+      var dlg = document.getElementById("dl-prompt");
+      var KEY = "mbf-signed-up";
+      if (!dlg || !dlg.showModal) return;
+      var msg = dlg.querySelector(".signup-msg");
+      // newsletter.js marks a successful sign-up with .ok: remember it so the prompt isn't shown again.
+      new MutationObserver(function () {
+        if (msg.classList.contains("ok")) try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      }).observe(msg, { attributes: true, attributeFilter: ["class"] });
+      document.querySelectorAll("[data-download]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+          setTimeout(function () { dlg.showModal(); }, 300);
+        });
+      });
+      dlg.querySelectorAll("[data-close]").forEach(function (el) {
+        el.addEventListener("click", function () { dlg.close(); });
+      });
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    })();
+  </script>
 <script src="/newsletter.js" defer></script>
 </body>
 </html>
