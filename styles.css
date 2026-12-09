@@ -677,3 +677,23 @@ body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
   .signup-close { top: 0.3rem; right: 0.3rem; }
   body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 }
+
+/* Newsletter prompt (dialog) after a download or a GitHub link: Awesome Tabs page and the Agent Sidebar card */
+.dl-prompt { width: min(28rem, calc(100vw - 2rem)); padding: 1.75rem 1.5rem 1.25rem; border: 0; border-radius: 1.1rem;
+  background: var(--card); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgb(0 0 0 / 0.45); }
+.dl-prompt::backdrop { background: rgb(10 10 10 / 0.35); backdrop-filter: blur(2px); }
+.dl-prompt h2 { font-size: 1.45rem; line-height: 1.2; margin: 0.25rem 0 0.6rem; }
+.dl-kicker { margin: 0; font-size: 0.8rem; font-weight: 600; color: var(--brand); text-transform: uppercase; letter-spacing: 0.04em; }
+.dl-text { margin: 0 0 1.1rem; color: var(--muted); }
+.dl-prompt .quick-signup { margin: 0; max-width: none; flex-wrap: nowrap; }
+.dl-prompt .quick-signup input[type="email"] { flex: 1 1 auto; min-width: 0; }
+.dl-prompt .signup-msg { flex-basis: auto; }
+.dl-prompt .quick-signup:has(.signup-msg:not(:empty)) { flex-wrap: wrap; }
+.dl-prompt .quick-signup:has(.signup-msg:not(:empty)) .signup-msg { flex-basis: 100%; }
+.dl-fine { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--muted); }
+.dl-fine a { color: inherit; }
+.dl-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 1.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.9rem; }
+.dl-actions a { color: var(--fg); text-underline-offset: 0.2em; }
+.dl-skip, .dl-close { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
+.dl-skip:hover, .dl-close:hover { color: var(--fg); }
+.dl-close { position: absolute; top: 0.6rem; right: 0.8rem; font-size: 1.5rem; line-height: 1; }

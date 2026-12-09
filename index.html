@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Madebyfwd — products by FwdWorks</title>
-  <meta name="description" content="Madebyfwd is home to the products FwdWorks builds: wmojito, fwdbuilder, iesto, Awesome Tabs and more.">
+  <meta name="description" content="Madebyfwd is home to the products FwdWorks builds: wmojito, fwdbuilder, iesto, Awesome Tabs, Agent Sidebar and more.">
   <meta property="og:title" content="Madebyfwd — products by FwdWorks">
   <meta property="og:description" content="We build software worth using. A dozen ideas, all moving forward.">
   <meta property="og:type" content="website">
@@ -42,6 +42,7 @@
     <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
     <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
     <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></symbol>
     <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
     <!-- hand-drawn underline stroke, used inside .mark -->
     <symbol id="i-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-5-2"/></symbol>
@@ -113,7 +114,7 @@
   <!-- ================= FIGURES ================= -->
   <div class="figures">
     <div class="figure">
-      <div class="num">6</div>
+      <div class="num">7</div>
       <div class="label">Apps out in the world</div>
       <svg class="ghost" aria-hidden="true"><use href="#i-rocket"/></svg>
     </div>
@@ -255,6 +256,29 @@
           <span class="app-link">See Awesome Tabs <svg class="icon"><use href="#i-arrow"/></svg></span>
         </div>
         <svg class="ghost" aria-hidden="true"><use href="#i-panel"/></svg>
+      </a>
+
+      <!-- Opens GitHub in a new tab; the newsletter prompt (#gh-prompt, end of page) waits here when they come back. -->
+      <a class="app" href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener" data-gh-prompt>
+        <div class="app-top">
+          <div class="app-logo"><img src="assets/logos/agentsidebar.svg" alt="" width="56" height="56"></div>
+          <h3 class="app-name display"><span class="marker">Agent Sidebar</span></h3>
+        </div>
+        <div class="app-pills">
+              <span class="pill live"><span class="dot"></span>Live</span>
+              <span class="pill">Free &amp; open source</span>
+              <span class="pill">iTerm2 · macOS</span>
+            </div>
+        <p class="app-tag">See which coding agent needs you.</p>
+        <p class="app-desc">
+          A sidebar for iTerm2 that shows every Claude Code, Codex, Cursor and Devin session: which are
+          working, which are waiting for you, and one click to jump there. Everything stays on your Mac.
+        </p>
+        <div class="app-foot">
+          <span class="app-link">See it on GitHub <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="app-note">how we keep the crew busy 🤖</span>
+        </div>
+        <svg class="ghost" aria-hidden="true"><use href="#i-terminal"/></svg>
       </a>
 
       <a class="app" href="https://iesto.com" target="_blank" rel="noopener">
@@ -412,6 +436,51 @@
     </form>
     <button class="signup-close" type="button" aria-label="Hide">&times;</button>
   </aside>
+
+<!-- After the Agent Sidebar card opens GitHub in a new tab: ask for the newsletter here. Same form and list as the hero
+     (/newsletter.js), same look as the Awesome Tabs download prompt. Not shown again once someone signs up on this browser. -->
+<dialog class="dl-prompt" id="gh-prompt" aria-labelledby="gh-title">
+  <button class="dl-close" type="button" aria-label="Close" data-close>×</button>
+  <p class="dl-kicker">GitHub opened in a new tab</p>
+  <h2 id="gh-title" class="display">Agent Sidebar is free. Mind signing up?</h2>
+  <p class="dl-text">Then we know you're using it, and you hear about new versions. Our Weekly Build Notes say what we shipped each week.</p>
+  <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
+    <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+    <label class="sr-only" for="gh-email">Email</label>
+    <input id="gh-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Sign up</button>
+    <p class="signup-msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="dl-fine">The madebyfwd newsletter · Free · Unsubscribe anytime</p>
+  <div class="dl-actions">
+    <a href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener" data-close>Open GitHub again ↗</a>
+    <button type="button" class="dl-skip" data-close>No thanks</button>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var dlg = document.getElementById("gh-prompt");
+    var KEY = "mbf-signed-up";
+    if (!dlg || !dlg.showModal) return;
+    // newsletter.js marks a successful sign-up with .ok (on any form of this page): remember it.
+    document.querySelectorAll(".signup-msg").forEach(function (msg) {
+      new MutationObserver(function () {
+        if (msg.classList.contains("ok")) try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      }).observe(msg, { attributes: true, attributeFilter: ["class"] });
+    });
+    document.querySelectorAll("[data-gh-prompt]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+        setTimeout(function () { dlg.showModal(); }, 300);
+      });
+    });
+    dlg.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", function () { dlg.close(); });
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
 
 <script src="activity.js" defer></script>
 <script src="newsletter.js" defer></script>
