@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agent Sidebar — see which coding agent needs you, in iTerm2</title>
-  <meta name="description" content="Agent Sidebar is a free, open-source iTerm2 sidebar that shows every Claude Code, Codex, Cursor and Devin session: which are working, which are waiting for you, and one click to jump there. Everything stays on your Mac.">
-  <meta property="og:title" content="Agent Sidebar — see which coding agent needs you">
-  <meta property="og:description" content="A free iTerm2 sidebar for Claude Code, Codex, Cursor, Devin and more: which agents are working, which are waiting for you, one click to jump there.">
+  <title>Agent Sidebar — see which Claude Code session needs you, in iTerm2</title>
+  <meta name="description" content="Agent Sidebar is a free, open-source iTerm2 sidebar that shows every Claude Code session: which are working, which are waiting for you, and one click to jump there. Also detects Codex, Cursor Agent and other coding agents. Everything stays on your Mac.">
+  <meta property="og:title" content="Agent Sidebar — see which Claude Code session needs you">
+  <meta property="og:description" content="A free iTerm2 sidebar for your Claude Code sessions: which are working, which are waiting for you, one click to jump there.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://madebyfwd.com/agentsidebar/">
   <meta property="og:image" content="https://madebyfwd.com/agentsidebar/img/og-image.png">
@@ -66,9 +66,8 @@
       </div>
       <h1 class="display">See which agent <span class="marker">needs you.</span></h1>
       <p class="lede">
-        Claude Code in one pane, Codex in another, Cursor in a third? Agent Sidebar watches them all
-        from iTerm2's toolbelt: which are working, which are waiting for you, and one click to jump
-        there. <strong>Everything stays on your Mac.</strong>
+        Running a few Claude Code sessions at once? Agent Sidebar watches them all from iTerm2's
+        toolbelt: which are working, which are waiting for you, and one click to jump there. <strong>Everything stays on your Mac.</strong>
       </p>
       <div class="cta">
         <!-- Opens GitHub in a new tab; the newsletter prompt (#gh-prompt) waits here when they come back. -->
@@ -108,7 +107,7 @@
   <section class="spot">
     <figure class="shot panel tall">
       <img src="/agentsidebar/img/agents-panel.png" width="490" height="1510" loading="lazy"
-        alt="The Agent Sidebar panel: sessions grouped by project, marked running, needs OK, done or idle, with the agent's name on each">
+        alt="The Agent Sidebar panel: Claude Code sessions grouped by project, marked running, needs OK, done or idle">
     </figure>
     <div>
       <p class="eyebrow">Live status</p>
@@ -122,9 +121,14 @@
         <li>Click a session to jump to its pane</li>
         <li>Make your own named, colored groups inside a repo</li>
       </ul>
-      <p class="eyebrow" style="margin-top:1.75rem">Works with</p>
+      <p class="eyebrow" style="margin-top:1.75rem">Made for</p>
       <ul class="agents">
-        <li>Claude Code</li><li>Codex</li><li>Cursor Agent</li><li>Devin CLI</li><li>Kimi Code</li><li>Qoder CN</li><li>Antigravity CLI</li>
+        <li class="main">Claude Code</li>
+      </ul>
+      <!-- Detection for these comes from iterm-agents; not tried here yet. Move one up to "Made for" once it is. -->
+      <p class="eyebrow" style="margin-top:1.25rem">Also detects</p>
+      <ul class="agents also">
+        <li>Codex</li><li>Cursor Agent</li><li>Devin CLI</li><li>Kimi Code</li><li>Qoder CN</li><li>Antigravity CLI</li>
       </ul>
     </div>
   </section>
@@ -132,8 +136,8 @@
   <section class="nosetup" id="install">
     <h2 class="display">Install it in <span class="marker">a few minutes.</span></h2>
     <p class="install-lede">
-      You need a Mac with <a href="https://iterm2.com/">iTerm2</a> and at least one agent you already use,
-      like <code>claude</code> or <code>codex</code>. The installer sets up the rest: no Homebrew, no <code>sudo</code>.
+      You need a Mac with <a href="https://iterm2.com/">iTerm2</a> and <a href="https://claude.com/claude-code">Claude Code</a>
+      (or another agent it detects) already installed. The installer sets up the rest: no Homebrew, no <code>sudo</code>.
     </p>
     <ol class="steps">
       <li><b>1</b><span><strong>Set up iTerm2.</strong> In Settings → General → Magic, tick <strong>Enable Python API</strong>.
@@ -168,7 +172,7 @@
       <div class="feature">
         <div class="chip"><svg class="icon"><use href="#i-gauge"/></svg></div>
         <h3 class="display">Session size and model</h3>
-        <p>See how full each Claude Code session is and which model it runs, and compact it from its card.</p>
+        <p>For Claude Code: see how full each session is and which model it runs, and compact it from its card.</p>
       </div>
       <div class="feature">
         <div class="chip"><svg class="icon"><use href="#i-pointer"/></svg></div>
@@ -183,7 +187,7 @@
       <div class="feature">
         <div class="chip"><svg class="icon"><use href="#i-bot"/></svg></div>
         <h3 class="display">Works with fwdbuilder</h3>
-        <p>Optional: group sessions by app and see <a href="https://fwdbuilder.com">fwdbuilder</a>'s status for each one.</p>
+        <p>Optional, for Claude Code: group sessions by app and see <a href="https://fwdbuilder.com">fwdbuilder</a>'s status for each one.</p>
       </div>
     </div>
   </section>

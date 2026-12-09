@@ -97,3 +97,5 @@
 .agents li { padding: 0.35rem 0.8rem; border-radius: 999px; background: var(--card); box-shadow: 0 0 0 1px var(--line); font-weight: 600; font-size: 0.9rem; }
 .shot.panel.tall img { max-height: 40rem; object-fit: cover; object-position: top; }
 .credit { color: var(--muted); font-size: 0.9rem; margin: 1rem 0 0; }
+.agents li.main { background: var(--lime); color: #0a0a0a; box-shadow: none; }
+.agents.also li { font-weight: 500; color: var(--muted); }
