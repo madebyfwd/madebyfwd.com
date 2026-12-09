@@ -258,8 +258,8 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-panel"/></svg>
       </a>
 
-      <!-- Opens GitHub in a new tab; the newsletter prompt (#gh-prompt, end of page) waits here when they come back. -->
-      <a class="app" href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener" data-gh-prompt>
+      <!-- Product page lives at /agentsidebar/; it links to GitHub and asks for the newsletter. -->
+      <a class="app" href="/agentsidebar/">
         <div class="app-top">
           <div class="app-logo"><img src="assets/logos/agentsidebar.svg" alt="" width="56" height="56"></div>
           <h3 class="app-name display"><span class="marker">Agent Sidebar</span></h3>
@@ -275,7 +275,7 @@
           working, which are waiting for you, and one click to jump there. Everything stays on your Mac.
         </p>
         <div class="app-foot">
-          <span class="app-link">See it on GitHub <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="app-link">See Agent Sidebar <svg class="icon"><use href="#i-arrow"/></svg></span>
           <span class="app-note">how we keep the crew busy 🤖</span>
         </div>
         <svg class="ghost" aria-hidden="true"><use href="#i-terminal"/></svg>
@@ -437,50 +437,6 @@
     <button class="signup-close" type="button" aria-label="Hide">&times;</button>
   </aside>
 
-<!-- After the Agent Sidebar card opens GitHub in a new tab: ask for the newsletter here. Same form and list as the hero
-     (/newsletter.js), same look as the Awesome Tabs download prompt. Not shown again once someone signs up on this browser. -->
-<dialog class="dl-prompt" id="gh-prompt" aria-labelledby="gh-title">
-  <button class="dl-close" type="button" aria-label="Close" data-close>×</button>
-  <p class="dl-kicker">GitHub opened in a new tab</p>
-  <h2 id="gh-title" class="display">Agent Sidebar is free. Mind signing up?</h2>
-  <p class="dl-text">Then we know you're using it, and you hear about new versions. Our Weekly Build Notes say what we shipped each week.</p>
-  <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
-    <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
-    <label class="sr-only" for="gh-email">Email</label>
-    <input id="gh-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-    <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button type="submit">Sign up</button>
-    <p class="signup-msg" role="status" aria-live="polite"></p>
-  </form>
-  <p class="dl-fine">The madebyfwd newsletter · Free · Unsubscribe anytime</p>
-  <div class="dl-actions">
-    <a href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener" data-close>Open GitHub again ↗</a>
-    <button type="button" class="dl-skip" data-close>No thanks</button>
-  </div>
-</dialog>
-<script>
-  (function () {
-    var dlg = document.getElementById("gh-prompt");
-    var KEY = "mbf-signed-up";
-    if (!dlg || !dlg.showModal) return;
-    // newsletter.js marks a successful sign-up with .ok (on any form of this page): remember it.
-    document.querySelectorAll(".signup-msg").forEach(function (msg) {
-      new MutationObserver(function () {
-        if (msg.classList.contains("ok")) try { localStorage.setItem(KEY, "1"); } catch (e) {}
-      }).observe(msg, { attributes: true, attributeFilter: ["class"] });
-    });
-    document.querySelectorAll("[data-gh-prompt]").forEach(function (a) {
-      a.addEventListener("click", function () {
-        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
-        setTimeout(function () { dlg.showModal(); }, 300);
-      });
-    });
-    dlg.querySelectorAll("[data-close]").forEach(function (el) {
-      el.addEventListener("click", function () { dlg.close(); });
-    });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
-  })();
-</script>
 
 <script src="activity.js" defer></script>
 <script src="newsletter.js" defer></script>

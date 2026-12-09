@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Sidebar — see which coding agent needs you, in iTerm2</title>
+  <meta name="description" content="Agent Sidebar is a free, open-source iTerm2 sidebar that shows every Claude Code, Codex, Cursor and Devin session: which are working, which are waiting for you, and one click to jump there. Everything stays on your Mac.">
+  <meta property="og:title" content="Agent Sidebar — see which coding agent needs you">
+  <meta property="og:description" content="A free iTerm2 sidebar for Claude Code, Codex, Cursor, Devin and more: which agents are working, which are waiting for you, one click to jump there.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://madebyfwd.com/agentsidebar/">
+  <meta property="og:image" content="https://madebyfwd.com/agentsidebar/img/og-image.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Agent Sidebar: See which agent needs you.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/logos/agentsidebar.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/agentsidebar/page.css">
+  <script defer src="https://s.iesto.com/script.js" data-website-id="f020d653-c02e-420e-8bb7-8b9a28f322dd" data-domains="madebyfwd.com"></script>
+</head>
+<body>
+
+<!-- Icons (Lucide, MIT) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.04 4.6a.5.5 0 0 1 .56-.56l15 5.83a.5.5 0 0 1-.04.94l-6.1 1.88a1 1 0 0 0-.67.66l-1.88 6.1a.5.5 0 0 1-.94.05Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header class="site-header">
+    <a class="wordmark" href="/">
+      <b>madeby<span>fwd</span></b>
+    </a>
+    <nav>
+      <a href="/#apps">Apps</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+    </nav>
+  </header>
+
+  <div class="at-hero">
+    <section>
+      <div class="app-top">
+        <div class="app-logo"><img src="/assets/logos/agentsidebar.svg" alt="" width="56" height="56"></div>
+        <div>
+          <p class="app-name display">Agent Sidebar</p>
+          <div class="app-pills">
+            <span class="pill live"><span class="dot"></span>Live</span>
+            <span class="pill">Free &amp; open source</span>
+          </div>
+        </div>
+      </div>
+      <h1 class="display">See which agent <span class="marker">needs you.</span></h1>
+      <p class="lede">
+        Claude Code in one pane, Codex in another, Cursor in a third? Agent Sidebar watches them all
+        from iTerm2's toolbelt: which are working, which are waiting for you, and one click to jump
+        there. <strong>Everything stays on your Mac.</strong>
+      </p>
+      <div class="cta">
+        <!-- Opens GitHub in a new tab; the newsletter prompt (#gh-prompt) waits here when they come back. -->
+        <a class="btn" href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener" data-gh-prompt>Get it on GitHub <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="fine" href="#install">How to install ↓</a>
+        <span class="fine">Free · macOS + iTerm2</span>
+      </div>
+      <p class="hand">built for people running way too many agents</p>
+    </section>
+    <figure class="shot wide">
+      <img src="/agentsidebar/img/iterm-window.jpg" width="1800" height="1200"
+        alt="An iTerm2 window with terminal panes on the left and the Agent Sidebar panel on the right, listing agent sessions grouped by project">
+    </figure>
+    <!-- Newsletter sign-up: the madebyfwd Weekly Build Notes list (same form and list as the home page, /newsletter.js). -->
+    <div class="at-signup">
+      <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
+        <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+        <label class="sr-only" for="as-email">Email: hear about new Agent Sidebar versions (the madebyfwd newsletter)</label>
+        <input id="as-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" title="Hear about new versions by email">Get updates</button>
+        <p class="signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <section class="why">
+    <p class="eyebrow">Why a sidebar?</p>
+    <h2 class="display">Five agents, five panes. <span class="marker">Which one is done?</span></h2>
+    <p class="section-lede">
+      Coding agents work in the background, then stop and wait. With a few of them going, you end up
+      flipping through tabs to find the one that finished, or the one that's been asking for an OK for
+      ten minutes. Agent Sidebar puts every session in one list, so you see it right away.
+    </p>
+  </section>
+
+  <section class="spot">
+    <figure class="shot panel tall">
+      <img src="/agentsidebar/img/agents-panel.png" width="490" height="1510" loading="lazy"
+        alt="The Agent Sidebar panel: sessions grouped by project, marked running, needs OK, done or idle, with the agent's name on each">
+    </figure>
+    <div>
+      <p class="eyebrow">Live status</p>
+      <h2 class="display">Working, waiting or done. <span class="marker">At a glance.</span></h2>
+      <p class="section-lede">
+        Every session shows what its agent is doing. When a turn ends, it says <em>your turn</em>.
+        A filled dot means it finished and you haven't looked yet; an empty one means you have.
+      </p>
+      <ul class="ticks">
+        <li>Sessions are grouped by repo, and worktrees share their main repo's section</li>
+        <li>Click a session to jump to its pane</li>
+        <li>Make your own named, colored groups inside a repo</li>
+      </ul>
+      <p class="eyebrow" style="margin-top:1.75rem">Works with</p>
+      <ul class="agents">
+        <li>Claude Code</li><li>Codex</li><li>Cursor Agent</li><li>Devin CLI</li><li>Kimi Code</li><li>Qoder CN</li><li>Antigravity CLI</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="nosetup" id="install">
+    <h2 class="display">Install it in <span class="marker">a few minutes.</span></h2>
+    <p class="install-lede">
+      You need a Mac with <a href="https://iterm2.com/">iTerm2</a> and at least one agent you already use,
+      like <code>claude</code> or <code>codex</code>. The installer sets up the rest: no Homebrew, no <code>sudo</code>.
+    </p>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Set up iTerm2.</strong> In Settings → General → Magic, tick <strong>Enable Python API</strong>.
+        Then choose iTerm2 → <strong>Install Shell Integration</strong>.</span></li>
+      <li><b>2</b><span><strong>Paste the command below</strong> into an iTerm2 tab and press Return. It installs everything under
+        <code>~/.local/share/agentsidebar</code>.</span></li>
+      <li><b>3</b><span><strong>Quit iTerm2</strong> (Cmd+Q) and reopen it. The panel is on the right; if not, choose View → Show Toolbelt.</span></li>
+    </ol>
+    <div class="cmd"><code id="install-cmd">curl -fsSL https://raw.githubusercontent.com/madebyfwd/agentsidebar/main/install.sh | bash</code><button type="button" data-copy="install-cmd">Copy</button></div>
+    <p class="install-note">
+      <strong>To update,</strong> run the same command again. Other ways to install, and what to do if something
+      doesn't show up, are in the <a href="https://github.com/madebyfwd/agentsidebar#readme" target="_blank" rel="noopener" data-gh-prompt>README on GitHub</a>.
+    </p>
+  </section>
+
+  <section id="features">
+    <div class="section-head">
+      <p class="eyebrow">And also</p>
+      <h2 class="display">Everything else <span class="marker">you'd want</span></h2>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-windows"/></svg></div>
+        <h3 class="display">Every window</h3>
+        <p>An Agent Sidebar panel in each iTerm2 window, and sessions from your other windows one click away.</p>
+      </div>
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-search"/></svg></div>
+        <h3 class="display">Search</h3>
+        <p>Find a session by name, repo, group, branch or agent.</p>
+      </div>
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-gauge"/></svg></div>
+        <h3 class="display">Session size and model</h3>
+        <p>See how full each Claude Code session is and which model it runs, and compact it from its card.</p>
+      </div>
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-pointer"/></svg></div>
+        <h3 class="display">Click to jump</h3>
+        <p>Click any session to focus its terminal pane, in whichever tab or window it lives.</p>
+      </div>
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-folder"/></svg></div>
+        <h3 class="display">Repo and branch</h3>
+        <p>With Shell Integration on, each session shows its repo and branch, so worktrees don't get mixed up.</p>
+      </div>
+      <div class="feature">
+        <div class="chip"><svg class="icon"><use href="#i-bot"/></svg></div>
+        <h3 class="display">Works with fwdbuilder</h3>
+        <p>Optional: group sessions by app and see <a href="https://fwdbuilder.com">fwdbuilder</a>'s status for each one.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <h2 class="display">Your sessions stay <span class="marker">on your Mac</span></h2>
+    <ul>
+      <li>It reads local processes, git repos and the visible text of your iTerm2 sessions, and nothing else.</li>
+      <li>The panel is served only on <code>127.0.0.1</code>. Nothing is sent over the network.</li>
+      <li>No account, no analytics, no tracking.</li>
+      <li>Open source: <a href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener">read the code on GitHub</a>.</li>
+    </ul>
+  </section>
+  <p class="credit">Agent Sidebar is based on <a href="https://github.com/faithk7/iterm-agents" target="_blank" rel="noopener">iterm-agents</a> by faithk7, and is GPL-2.0 like it.</p>
+
+  <footer class="site-footer">
+    <span>© 2026 MTW Media Inc. Agent Sidebar is <a href="/">made by fwd</a>.</span>
+    <span><a href="https://github.com/madebyfwd/agentsidebar" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:hello@madebyfwd.com">hello@madebyfwd.com</a></span>
+  </footer>
+</div>
+
+<!-- After a GitHub link opens in a new tab: ask for the newsletter here. Same form and list as the hero (/newsletter.js),
+     same look and behaviour as the home page's prompt. Not shown again once someone signs up on this browser. -->
+<dialog class="dl-prompt" id="gh-prompt" aria-labelledby="gh-title">
+  <button class="dl-close" type="button" aria-label="Close" data-close>×</button>
+  <p class="dl-kicker">GitHub opened in a new tab</p>
+  <h2 id="gh-title" class="display">Agent Sidebar is free. Mind signing up?</h2>
+  <p class="dl-text">Then we know you're using it, and you hear about new versions. Our Weekly Build Notes say what we shipped each week.</p>
+  <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
+    <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
+    <label class="sr-only" for="gh-email">Email</label>
+    <input id="gh-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+    <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Sign up</button>
+    <p class="signup-msg" role="status" aria-live="polite"></p>
+  </form>
+  <p class="dl-fine">The madebyfwd newsletter · Free · Unsubscribe anytime</p>
+  <div class="dl-actions">
+    <a href="#install" data-close>How to install ↓</a>
+    <button type="button" class="dl-skip" data-close>No thanks</button>
+  </div>
+</dialog>
+<script>
+  (function () {
+    var dlg = document.getElementById("gh-prompt");
+    var KEY = "mbf-signed-up";
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = document.getElementById(b.dataset.copy).textContent;
+        navigator.clipboard.writeText(text).then(function () {
+          b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+        });
+      });
+    });
+    if (!dlg || !dlg.showModal) return;
+    // newsletter.js marks a successful sign-up with .ok (on any form of this page): remember it.
+    document.querySelectorAll(".signup-msg").forEach(function (msg) {
+      new MutationObserver(function () {
+        if (msg.classList.contains("ok")) try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      }).observe(msg, { attributes: true, attributeFilter: ["class"] });
+    });
+    document.querySelectorAll("[data-gh-prompt]").forEach(function (a) {
+      a.addEventListener("click", function () {
+        try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+        setTimeout(function () { dlg.showModal(); }, 300);
+      });
+    });
+    dlg.querySelectorAll("[data-close]").forEach(function (el) {
+      el.addEventListener("click", function () { dlg.close(); });
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  })();
+</script>
+<script src="/newsletter.js" defer></script>
+</body>
+</html>

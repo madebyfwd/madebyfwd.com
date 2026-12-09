@@ -678,7 +678,7 @@ body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
   body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 }
 
-/* Newsletter prompt (dialog) after a download or a GitHub link: Awesome Tabs page and the Agent Sidebar card */
+/* Newsletter prompt (dialog) after a download or a GitHub link: Awesome Tabs and Agent Sidebar pages */
 .dl-prompt { width: min(28rem, calc(100vw - 2rem)); padding: 1.75rem 1.5rem 1.25rem; border: 0; border-radius: 1.1rem;
   background: var(--card); color: var(--fg); box-shadow: 0 0 0 1px var(--line), 0 30px 60px -20px rgb(0 0 0 / 0.45); }
 .dl-prompt::backdrop { background: rgb(10 10 10 / 0.35); backdrop-filter: blur(2px); }
