@@ -103,7 +103,9 @@
 .nosetup code { font-size: 0.85em; background: color-mix(in oklab, var(--bg) 14%, transparent); padding: 0.1rem 0.35rem; border-radius: 4px; white-space: nowrap; }
 .install-lede { margin: -0.75rem 0 1.5rem; opacity: 0.85; max-width: 44rem; }
 .install-note { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid color-mix(in oklab, var(--bg) 20%, transparent); font-size: 0.9rem; opacity: 0.8; max-width: 52rem; }
-#install { scroll-margin-top: 1.5rem; }
+.install-note p { margin: 0; }
+.install-note p + p { margin-top: 0.75rem; }
+#install, #zip { scroll-margin-top: 1.5rem; }
 .at-hero .app-name { margin: 0 0 0.5rem; font-size: 1.6rem; }
 .at-hero .app-pills { margin: 0; }
 

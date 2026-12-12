@@ -58,7 +58,7 @@
         <div>
           <p class="app-name display">Awesome Tabs</p>
           <div class="app-pills">
-            <span class="pill beta"><span class="dot"></span>Coming to Chrome</span>
+            <span class="pill live"><span class="dot"></span>Live</span>
             <span class="pill">Free</span>
           </div>
         </div>
@@ -70,17 +70,15 @@
       </p>
       <div class="cta">
         <!--
-          Until it's on the Chrome Web Store: a zip built by scripts/build-zip.sh in the awesome-tabs repo
-          (scripts/build-zip.sh --site ~/Dev/madebyfwd.com/awesome-tabs). For a new version, rebuild, then update
-          the file name in both download links and the version in the "fine" line.
-          Once the extension is published, replace this button with:
-          <a class="btn" href="https://chromewebstore.google.com/detail/STORE_ID">Add to Chrome <svg class="icon"><use href="#i-arrow"/></svg></a>
-          replace the #install section with the store steps, and change the "Coming to Chrome" pill
-          (here and on the home page) to: <span class="pill live"><span class="dot"></span>Live</span>
+          The store has 1.0.0 while 1.2.0 is in review. Once 1.2.0 is live there: remove the "fine" line about
+          1.2 below, the second half of .install-lede, and the zip block (.install-note) in #install,
+          or cut it down to the "switching from the zip" part.
+          The zip is built by scripts/build-zip.sh in the awesome-tabs repo
+          (scripts/build-zip.sh --site ~/Dev/madebyfwd.com/awesome-tabs).
         -->
-        <a class="btn" href="/awesome-tabs/awesome-tabs-1.2.0.zip" download data-download>Download for Chrome <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="fine" href="#install">How to install ↓</a>
-        <span class="fine">Free · Version 1.2.0 · Chrome 121 or later</span>
+        <a class="btn" href="https://chromewebstore.google.com/detail/awesome-tabs/ooipjlleelfaobficlmfieoghgckndfm">Add to Chrome <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <span class="fine">Free · Chrome 121 or later</span>
+        <span class="fine">Workspaces, quicklinks and path stacks come with 1.2, in review at the store. <a class="fine" href="#zip">Get 1.2 now as a zip ↓</a></span>
       </div>
       <p class="hand">built for people with way too many tabs open</p>
     </section>
@@ -98,15 +96,15 @@
       </div>
     </figure>
 
-    <!-- Store-release sign-up: the madebyfwd Weekly Build Notes list (same form and list as the home page, /newsletter.js).
+    <!-- Sign-up: the madebyfwd Weekly Build Notes list (same form and list as the home page, /newsletter.js).
          Top right next to the app logo on wide screens; under the hero on phones. -->
     <div class="at-signup">
       <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
         <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
-        <label class="sr-only" for="at-email">Email: get the Awesome Tabs store release and new builds (the madebyfwd newsletter)</label>
+        <label class="sr-only" for="at-email">Email: get Awesome Tabs news and new builds (the madebyfwd newsletter)</label>
         <input id="at-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
         <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <button type="submit" title="Get the store release and new builds by email">Get updates</button>
+        <button type="submit" title="Get news and new builds by email">Get updates</button>
         <p class="signup-msg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -247,21 +245,27 @@
   <section class="nosetup" id="install">
     <h2 class="display">Install it in <span class="marker">a minute.</span></h2>
     <p class="install-lede">
-      Awesome Tabs isn't on the Chrome Web Store yet, so for now you add it to Chrome yourself.
-      After that there's nothing to set up: grouping, autosave and sleep are already on.
+      There's nothing to set up: grouping, autosave and sleep are already on. The store has version 1.0
+      today. Version 1.2, with workspaces, quicklinks and path stacks, is in review and will
+      arrive on its own.
     </p>
-    <ol class="steps four">
-      <li><b>1</b><span><strong><a href="/awesome-tabs/awesome-tabs-1.2.0.zip" download data-download>Download the zip</a></strong> and unzip it. Put the folder somewhere it can stay, like Documents: Chrome runs it from there.</span></li>
-      <li><b>2</b><span><strong>Open <code>chrome://extensions</code></strong> (paste it in the address bar) and turn on <strong>Developer mode</strong>, top right.</span></li>
-      <li><b>3</b><span><strong>Click Load unpacked</strong> and pick the unzipped folder.</span></li>
-      <li><b>4</b><span><strong>Pin the icon</strong> from the puzzle menu, or press Alt+Shift+T.</span></li>
+    <ol class="steps">
+      <li><b>1</b><span><strong><a href="https://chromewebstore.google.com/detail/awesome-tabs/ooipjlleelfaobficlmfieoghgckndfm">Open Awesome Tabs on the Chrome Web Store</a></strong> and click Add to Chrome.</span></li>
+      <li><b>2</b><span><strong>Pin the icon</strong> from the puzzle menu.</span></li>
+      <li><b>3</b><span><strong>Click it</strong>, or press Alt+Shift+T, to open the sidebar.</span></li>
     </ol>
-    <p class="install-note">
-      <strong>Updates are by hand for now.</strong> For a new version, download it, replace the old folder's
-      contents (same folder, same place) and click the reload arrow on Awesome Tabs in <code>chrome://extensions</code>.
-      When it's on the Chrome Web Store it will update itself: export your sessions first
-      (Settings → Backup) and import them into the store version.
-    </p>
+    <div class="install-note" id="zip">
+      <p>
+        <strong>Want 1.2 now?</strong> <a href="/awesome-tabs/awesome-tabs-1.2.0.zip" download data-download>Download the zip</a>
+        and unzip it somewhere it can stay. Open <code>chrome://extensions</code>, turn on Developer mode,
+        click Load unpacked and pick the folder. The zip doesn't update itself.
+      </p>
+      <p>
+        <strong>Already using the zip?</strong> Keep it until the store has 1.2: version 1.0 can't import your
+        workspaces. Then export from Settings → Backup, add the store version, import the file there, and
+        remove the zip version.
+      </p>
+    </div>
   </section>
 
   <section id="features">
@@ -310,7 +314,7 @@
     <button class="dl-close" type="button" aria-label="Close" data-close>×</button>
     <p class="dl-kicker">Your download has started</p>
     <h2 id="dl-title">Awesome Tabs is free. Mind signing up?</h2>
-    <p class="dl-text">Then I know you're using it, and I can email you when a new version is out. Updates are by hand for now, so it's the easiest way to hear about them.</p>
+    <p class="dl-text">Then I know you're using it, and I can email you when a new version is out. The zip doesn't update itself, so it's the easiest way to hear about them.</p>
     <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
       <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
       <label class="sr-only" for="dl-email">Email</label>
@@ -321,7 +325,7 @@
     </form>
     <p class="dl-fine">The madebyfwd newsletter · Unsubscribe anytime · <a href="/awesome-tabs/privacy/">Privacy</a></p>
     <div class="dl-actions">
-      <a href="#install" data-close>How to install ↓</a>
+      <a href="#zip" data-close>How to install ↓</a>
       <button type="button" class="dl-skip" data-close>No thanks</button>
     </div>
   </dialog>
