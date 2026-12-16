@@ -162,15 +162,8 @@ img { display: block; }
 @media (min-width: 768px) { .hero { padding: 5rem 0 2.5rem; } }
 
 .hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.25rem);
+  font-size: clamp(1.75rem, 8.8vw, 3.3rem); /* keeps each sentence on one line */
   margin: 0;
-  max-width: 15ch;
-}
-/* secondary headline: ~40% of the H1 */
-.hero-sub {
-  margin: 1.5rem 0 0;
-  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-  color: var(--fg);
 }
 .hero .lede {
   margin: 1.1rem 0 0;
@@ -183,55 +176,6 @@ img { display: block; }
   display: block;
   margin: 1.5rem 0 0;
   font-size: 1.6rem;
-}
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 0.75rem;
-  margin-top: 1.25rem;
-  font-weight: 600;
-}
-.hero-links a { text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.hero-links a:hover { text-decoration-color: var(--fg); }
-.hero-links span { color: var(--muted); }
-
-/* ---------- figure strip ---------- */
-
-.figures {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-bottom: 4rem;
-}
-@media (min-width: 768px) { .figures { grid-template-columns: repeat(4, 1fr); } }
-
-.figure {
-  position: relative;
-  overflow: hidden;
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--line);
-  padding: 1rem 1.1rem;
-}
-.figure .num {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 2.25rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-.figure .label { margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); }
-.figure .ghost {
-  position: absolute;
-  right: 0.6rem;
-  top: 50%;
-  width: 4rem;
-  height: 4rem;
-  transform: translateY(-50%);
-  color: var(--fg);
-  opacity: 0.07;
-  pointer-events: none;
 }
 
 /* ---------- sections ---------- */
@@ -327,29 +271,40 @@ section { margin-bottom: 4.5rem; }
   pointer-events: none;
 }
 
-/* ---------- lab ---------- */
+/* apps grouped by job */
+.job + .job { margin-top: 3rem; }
+.job-head { margin-bottom: 1rem; }
+.job-head h3 { margin: 0; font-size: 1.6rem; }
+.job-head p { margin: 0.35rem 0 0; color: var(--muted); }
 
-.lab {
-  border: 1px solid color-mix(in oklab, var(--fg) 15%, transparent);
-  padding: 1.25rem;
+/* ---------- package ---------- */
+
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.hero-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.hero-more:hover { text-decoration-color: var(--fg); }
+
+.package {
   display: grid;
-  gap: 0.75rem;
-}
-@media (min-width: 768px) { .lab { padding: 1.5rem; grid-template-columns: repeat(2, 1fr); } }
-
-.lab-item {
-  display: flex;
-  gap: 1rem;
-  align-items: flex-start;
+  gap: 2rem;
+  align-items: center;
   background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--line);
-  padding: 1rem;
-  text-decoration: none;
+  border-radius: 1.25rem;
+  box-shadow: 0 0 0 2px var(--lime);
+  padding: 1.5rem;
 }
-.lab-item .app-logo { width: 2.75rem; height: 2.75rem; border-radius: 0.7rem; }
-.lab-item h3 { margin: 0; font-size: 1.2rem; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
-.lab-item p { margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--muted); }
+@media (min-width: 820px) { .package { grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.5rem; } }
+.package .eyebrow { margin: 0; }
+.package h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0.5rem 0 0; }
+.package-pitch > p:not(.eyebrow) { color: var(--muted); margin: 1rem 0 1.5rem; }
+.package-pitch > p.package-fine { font-size: 0.85rem; margin: 0.9rem 0 0; }
+.package-list { list-style: none; margin: 0; padding: 0; }
+.package-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; font-size: 0.95rem; color: var(--muted); }
+.package-list li + li { border-top: 1px solid var(--line); }
+.package-list img { width: 2.25rem; height: 2.25rem; border-radius: 0.55rem; object-fit: contain; flex: none; }
+.package-list strong { color: var(--fg); margin-right: 0.25rem; }
+.package-list .pill { margin-left: auto; }
+
+@media (max-width: 520px) { .package-list strong { display: block; } }
 
 /* ---------- principles ---------- */
 
@@ -473,7 +428,6 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 /* avatar pops out of the top of the founder card (desktop) */
 @media (min-width: 900px) {
-  .hero-grid { align-items: end; }
   .about { margin-top: 4.5rem; padding-top: 0; }
   .about .avatar { width: 7.5rem; margin-top: -4rem; align-self: center; }
 }

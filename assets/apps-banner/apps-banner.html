@@ -15,17 +15,13 @@
 <script>
 // [file, left, top, size, rotateX, rotateY, rotateZ]
 const tiles = [
-  ["wmojito",        -45,  -30, 175,  38, -22,  14],
-  ["fwdbuilder",     165,  -45, 170,  32,  26, -12],
-  ["fwdvoyage",      360,   60, 175,  40, -20,  16],
-  ["iesto.png",      525,  -60, 160,  30,  28,  -8],
-  ["fwdpublish",     520,  215, 170,  38,  22, -16],
+  ["wmojito",         30,   20, 185,  38, -22,  14],
+  ["fwdbuilder",     250,  150, 180,  32,  26, -12],
+  ["fwdpublish",     465,   10, 180,  38,  22, -16],
   [location.hash === "#dark" ? "madebyfwd-lime" : "madebyfwd", 690,   85, 200,  30,  30,  12],
-  ["fwdsignal.png",  905,  -50, 170,  34, -26,  10],
-  ["fwdhomestudio",  905,  215, 165,  36,  24, -14],
-  ["fwdbooks",      1080,   95, 185,  32, -28,   9],
-  ["fwdtable",      1260,  -50, 165,  36,  24, -12],
-  ["awesome-tabs",  1410,  105, 205,  30, -26,  14],
+  ["fwdsignal.png",  925,    0, 180,  34, -26,  10],
+  ["fwdbooks",      1125,  150, 185,  32, -28,   9],
+  ["awesome-tabs",  1345,   15, 190,  30, -26,  14],
 ];
 const c = document.getElementById("c");
 for (const [f, x, y, s, rx, ry, rz] of tiles) {
