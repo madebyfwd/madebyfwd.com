@@ -2,7 +2,8 @@
 
 Growth and productivity toolkit by **fwdworks**. Plain static site: no build step.
 
-- `index.html` holds the whole page. Apps are `<a class="app">` blocks grouped by job; copy one to add an app, and add it to the list in `#package`.
+- `index.html` is the home page: the package card in the hero, then the apps grouped by job. Apps are `<a class="app">` blocks; copy one to add an app, and add it to the list in `#package`.
+- `about/index.html` is Martin's story, how we work and the build log. The story matches fwdbuilder.com/about.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).
 - `assets/logos/` holds the app logos.
 
