@@ -613,7 +613,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 @media (prefers-reduced-motion: reduce) { .signup-icon::after { animation: none; } }
 
 /* Quick signup at the top of the hero */
-.quick-signup { align-items: center; max-width: 30rem; margin: -2.6rem 0 3.35rem; --ring: var(--bg); }
+.quick-signup { align-items: center; max-width: 30rem; margin: 1.25rem 0 2.25rem; --ring: var(--bg); }
 .quick-signup .signup-icon { width: 2.4rem; height: 2.4rem; }
 .quick-signup .signup-icon .icon { width: 1.15rem; height: 1.15rem; }
 .quick-signup input[type="email"] { flex-basis: 10rem; }
