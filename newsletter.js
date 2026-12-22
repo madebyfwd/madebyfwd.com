@@ -1,4 +1,4 @@
-// Signup forms for the Weekly Build Notes: the quick one at the top of the hero and the bar at the bottom. They post
+// Signup forms for the Weekly Build Notes: the quick one at the top of the home page and the bar at the bottom. They post
 // to the madebyfwd newsletter on updates.madebyfwd.com, which sends a confirmation email first (double opt-in).
 // Closing the bar, or signing up, keeps the bar hidden on this browser.
 (function () {
@@ -13,6 +13,15 @@
   if (bar) {
     try { if (localStorage.getItem(KEY)) bar.hidden = true; } catch (e) {}
     bar.querySelector(".signup-close").addEventListener("click", hideBar);
+  }
+
+  // On the home page the top of the hero has its own form: show the bar only once that form has scrolled out of view.
+  var top = document.querySelector(".hello .quick-signup");
+  if (bar && top && "IntersectionObserver" in window) {
+    bar.classList.add("later");
+    new IntersectionObserver(function (entries) {
+      bar.classList.toggle("later", entries[0].isIntersecting);
+    }).observe(top);
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("form[data-form]"), function (form) {
