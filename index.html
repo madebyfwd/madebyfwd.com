@@ -63,19 +63,9 @@
        Perks: fwdbuilder D-042 (5 people free, 10 with a paid wmojito or fwdpublish plan). fwdsignal and fwdbooks:
        an early invite for the buyer, sent by hand; say "included" only once both are open to everyone and priced.
        Dots: live | beta (invite only) | idea (in the making). <b class="free"> marks what's free.
-       The launchpad (launch.madebyfwd.com) doesn't exist yet: until it does, its button points to the sign-up form above. -->
+       The launchpad (launch.madebyfwd.com) doesn't exist yet: until it does, its button opens the newsletter panel on the side. -->
   <div class="hero-grid">
     <section class="hero">
-      <div class="hello">
-        <a class="hello-face" href="/about/" title="Hi, I'm Martin. I build these apps."><img src="assets/martin.png" alt="Martin, who builds these apps" width="48" height="48"></a>
-        <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
-          <label class="sr-only" for="quick-email">Email for our Weekly Build Notes</label>
-          <input id="quick-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-          <input class="sr-only" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit">Get updates</button>
-          <p class="signup-msg" role="status" aria-live="polite"></p>
-        </form>
-      </div>
       <!-- The word after "Grow your" rotates (script at the end of this page). Screen readers and reduced motion get "business". -->
       <h1 class="display">Grow your <span class="rotate" aria-hidden="true"><span class="on">business.</span><span>revenue.</span><span>traffic.</span><span>content.</span><span>AI&nbsp;mentions.</span></span><span class="sr-only">business.</span><br><span class="marker">Not your to-do list.</span></h1>
       <p class="lede">
@@ -84,7 +74,7 @@
         for <span class="mark">each job.<svg aria-hidden="true"><use href="#underline"/></svg></span>
       </p>
       <div class="hero-cta">
-        <a class="btn" href="#quick-email" data-umami-event="hero-launchpad" onclick="document.getElementById('quick-email').focus(); return false;">Get the launchpad <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="btn" href="#signup" data-umami-event="hero-launchpad" data-open-signup>Get the launchpad <svg class="icon"><use href="#i-arrow"/></svg></a>
       </div>
     </section>
 
@@ -120,7 +110,7 @@
     <section class="launcher" id="apps" aria-labelledby="launcher-title">
       <p class="eyebrow" id="launcher-title">The growth toolkit</p>
       <nav class="tiles" aria-label="Growth apps">
-          <a class="tile first" href="#quick-email" data-umami-event="launch-launchpad" onclick="document.getElementById('quick-email').focus(); return false;"><img src="assets/favicon.svg" alt="" width="36" height="36"><span><strong>Launchpad <i class="dot idea" title="In the making"></i><b class="free soon">Coming soon</b></strong>All your apps, in one place</span></a>
+          <a class="tile first" href="#signup" data-umami-event="launch-launchpad" data-open-signup><img src="assets/favicon.svg" alt="" width="36" height="36"><span><strong>Launchpad <i class="dot idea" title="In the making"></i><b class="free soon">Coming soon</b></strong>All your apps, in one place</span></a>
           <a class="tile" href="https://wmojito.com" target="_blank" rel="noopener" data-umami-event="launch-wmojito"><img src="assets/logos/wmojito.svg" alt="" width="36" height="36"><span><strong>wmojito <i class="dot live" title="Live"></i></strong>Search traffic, drafted</span></a>
           <a class="tile" href="https://fwdpublish.com" target="_blank" rel="noopener" data-umami-event="launch-fwdpublish"><img src="assets/logos/fwdpublish.svg" alt="" width="36" height="36"><span><strong>fwdpublish <i class="dot live" title="Live"></i></strong>Fact-checked articles</span></a>
           <a class="tile" href="https://fwdbuilder.com" target="_blank" rel="noopener" data-umami-event="launch-fwdbuilder"><img src="assets/logos/fwdbuilder-light.svg" alt="" width="36" height="36"><span><strong>fwdbuilder <i class="dot live" title="Live"></i><b class="free">Free up to 5</b></strong>Build with AI, as a team</span></a>
@@ -204,10 +194,12 @@
 </a>
   <!-- Newsletter: posts to the madebyfwd newsletter on updates.madebyfwd.com (newsletter.js). -->
   <aside class="signup" id="signup" aria-label="Weekly updates">
+    <button class="signup-tab" type="button" aria-expanded="false" aria-controls="signup-panel"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Weekly notes</span></button>
+    <div class="signup-panel" id="signup-panel">
     <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
     <div class="signup-text">
       <span class="pill">Weekly Build Notes</span>
-      <p><strong>Follow along.</strong> <span class="signup-long">What we shipped this week, what's next, and how many people use our apps.</span><span class="signup-short">What we shipped this week.</span></p>
+      <p><strong>Follow along.</strong> <span class="signup-long">What we shipped this week, what's next, and when the launchpad opens.</span><span class="signup-short">What we shipped this week.</span></p>
     </div>
     <form class="signup-form" data-form="6b10ba3afbe6a3546c53776a" novalidate>
       <label class="sr-only" for="signup-email">Email for our Weekly Build Notes</label>
@@ -216,7 +208,8 @@
       <button type="submit">Subscribe</button>
       <p class="signup-msg" role="status" aria-live="polite"></p>
     </form>
-    <button class="signup-close" type="button" aria-label="Hide">&times;</button>
+    <button class="signup-close" type="button" aria-label="Close">&times;</button>
+    </div>
   </aside>
 
 

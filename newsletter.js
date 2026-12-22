@@ -1,27 +1,32 @@
-// Signup forms for the Weekly Build Notes: the quick one at the top of the home page and the bar at the bottom. They post
+// Signup forms for the Weekly Build Notes: the side panel (a tab on the right edge) and any page's own form. They post
 // to the madebyfwd newsletter on updates.madebyfwd.com, which sends a confirmation email first (double opt-in).
-// Closing the bar, or signing up, keeps the bar hidden on this browser.
+// Signing up keeps the tab hidden on this browser.
 (function () {
   var API = "https://updates.madebyfwd.com/api/embed/";
   var KEY = "mbf-signup-hidden";
   var bar = document.getElementById("signup");
 
+  // The side panel: the tab opens it, the close button and Escape close it. "Get the launchpad" opens it too.
+  function setOpen(open) {
+    if (!bar) return;
+    bar.hidden = false;
+    bar.classList.toggle("open", open);
+    bar.querySelector(".signup-tab").setAttribute("aria-expanded", open);
+    if (open) bar.querySelector("input[type=email]").focus();
+  }
   function hideBar() {
     if (bar) bar.hidden = true;
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
   }
   if (bar) {
+    // Once someone has signed up on this browser, the tab stays away (the launchpad button can still open it).
     try { if (localStorage.getItem(KEY)) bar.hidden = true; } catch (e) {}
-    bar.querySelector(".signup-close").addEventListener("click", hideBar);
-  }
-
-  // On the home page the top of the hero has its own form: show the bar only once that form has scrolled out of view.
-  var top = document.querySelector(".hello .quick-signup");
-  if (bar && top && "IntersectionObserver" in window) {
-    bar.classList.add("later");
-    new IntersectionObserver(function (entries) {
-      bar.classList.toggle("later", entries[0].isIntersecting);
-    }).observe(top);
+    bar.querySelector(".signup-tab").addEventListener("click", function () { setOpen(true); });
+    bar.querySelector(".signup-close").addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && bar.classList.contains("open")) setOpen(false); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-open-signup]"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); setOpen(true); });
+    });
   }
 
   Array.prototype.forEach.call(document.querySelectorAll("form[data-form]"), function (form) {

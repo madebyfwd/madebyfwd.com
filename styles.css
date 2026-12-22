@@ -626,39 +626,61 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 /* Quick signup at the top of the hero */
 .quick-signup { align-items: center; max-width: 30rem; margin: -0.6rem 0 2.5rem; --ring: var(--bg); }
-/* hello: Martin's avatar in front of the newsletter form, at the top of the hero */
-.hello { display: flex; align-items: center; gap: 0.6rem; max-width: 30rem; margin: 0 0 3.5rem; }
-.hello-face { flex: none; display: block; border-radius: 50%; }
-.hello-face img { display: block; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--lime); background: var(--card); }
-.hello .quick-signup { flex: 1; min-width: 0; margin: 0; max-width: none; flex-wrap: nowrap; }
-.hello .quick-signup input[type="email"] { flex: 1 1 auto; min-width: 0; }
-.hello .quick-signup:has(.signup-msg:not(:empty)) { flex-wrap: wrap; }
+
 .quick-signup .signup-icon { width: 2.4rem; height: 2.4rem; }
 .quick-signup .signup-icon .icon { width: 1.15rem; height: 1.15rem; }
 .quick-signup input[type="email"] { flex-basis: 10rem; }
 
-/* The bar at the bottom */
+/* The newsletter, on the side: a small tab on the right edge that opens a panel (newsletter.js) */
 .signup {
   position: fixed;
   z-index: 50;
-  left: 50%;
-  bottom: 2rem;
-  transform: translateX(-50%);
-  width: min(60rem, calc(100% - 2rem));
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.25rem;
-  padding: 0.9rem 3rem 0.9rem 1.1rem;
-  background: var(--signup-bg);
-  color: var(--fg);
-  border-radius: var(--radius);
-  box-shadow: 0 0 0 1px var(--signup-edge), 0 10px 30px rgb(0 0 0 / 0.12);
 }
 .signup[hidden] { display: none; }
-body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
-.signup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; flex: 1 1 22rem; }
+.signup-tab {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.95rem 0.5rem;
+  border: 0;
+  border-radius: 0 0.8rem 0.8rem 0;
+  background: var(--lime);
+  color: #0a0a0a;
+  font: 700 0.82rem var(--font-sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+}
+.signup-tab .icon { width: 1rem; height: 1rem; transform: rotate(90deg); }
+.signup-tab:hover { padding-right: 0.65rem; }
+.signup.open .signup-tab { display: none; }
+.signup-panel { display: none; }
+.signup.open .signup-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  width: min(22rem, calc(100vw - 2rem));
+  padding: 1.2rem 1.2rem 1.15rem;
+  background: var(--signup-bg);
+  color: var(--fg);
+  border-radius: 1rem 0 0 1rem;
+  box-shadow: 0 0 0 1px var(--signup-edge), 0 10px 30px rgb(0 0 0 / 0.16);
+  animation: signup-in 0.25s ease-out;
+}
+@keyframes signup-in { from { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .signup.open .signup-panel { animation: none; } }
+.signup-panel .signup-form { flex: none; width: 100%; }
+.signup-panel .signup-form input[type="email"] { flex: 1 1 10rem; min-width: 0; }
+.signup-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
 .signup-text p { margin: 0; font-size: 0.95rem; color: var(--muted); }
 .signup-text strong { color: var(--fg); }
 .signup-text .pill { background: var(--soft); }
@@ -678,8 +700,9 @@ body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
   cursor: pointer;
 }
 .signup-close:hover { color: var(--fg); background: var(--soft); }
+/* on phones, the tab sits low on the right edge, out of the reading path */
+@media (max-width: 760px) { .signup { top: auto; bottom: 6rem; transform: none; } }
 @media (max-width: 520px) {
-  .signup { bottom: 1rem; width: calc(100% - 1rem); gap: 0.5rem 0.75rem; padding: 0.7rem 2.5rem 0.7rem 0.8rem; }
   .signup-icon { width: 2.25rem; height: 2.25rem; }
   .signup-icon .icon { width: 1.1rem; height: 1.1rem; }
   .signup-long, .signup-text .pill { display: none; }
@@ -719,5 +742,3 @@ body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 .rotate > span.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rotate > span { transition: none; } }
 
-/* The bottom bar waits while the header's own sign-up form is on screen (newsletter.js). */
-.signup.later { display: none; }

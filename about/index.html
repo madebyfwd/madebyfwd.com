@@ -204,10 +204,12 @@
 
   <!-- Newsletter: posts to the madebyfwd newsletter on updates.madebyfwd.com (newsletter.js). -->
   <aside class="signup" id="signup" aria-label="Weekly updates">
+    <button class="signup-tab" type="button" aria-expanded="false" aria-controls="signup-panel"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>Weekly notes</span></button>
+    <div class="signup-panel" id="signup-panel">
     <span class="signup-icon" aria-hidden="true"><svg class="icon"><use href="#i-mail"/></svg></span>
     <div class="signup-text">
       <span class="pill">Weekly Build Notes</span>
-      <p><strong>Follow along.</strong> <span class="signup-long">What we shipped this week, what's next, and how many people use our apps.</span><span class="signup-short">What we shipped this week.</span></p>
+      <p><strong>Follow along.</strong> <span class="signup-long">What we shipped this week, what's next, and when the launchpad opens.</span><span class="signup-short">What we shipped this week.</span></p>
     </div>
     <form class="signup-form" data-form="6b10ba3afbe6a3546c53776a" novalidate>
       <label class="sr-only" for="signup-email">Email for our Weekly Build Notes</label>
@@ -216,7 +218,8 @@
       <button type="submit">Subscribe</button>
       <p class="signup-msg" role="status" aria-live="polite"></p>
     </form>
-    <button class="signup-close" type="button" aria-label="Hide">&times;</button>
+    <button class="signup-close" type="button" aria-label="Close">&times;</button>
+    </div>
   </aside>
 
 
