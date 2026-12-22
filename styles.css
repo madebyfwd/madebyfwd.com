@@ -750,3 +750,10 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 .rotate > span.on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rotate > span { transition: none; } }
 
+
+/* ---------- how we build: Martin, the principles, the build log ---------- */
+#how .hi img { display: inline-block; width: 1.15em; height: 1.15em; border-radius: 50%; border: 2px solid var(--brand); vertical-align: -0.18em; margin: 0 0.1em; background: var(--card); }
+#how .section-lede a { color: var(--fg); font-weight: 600; }
+#how .log-head { margin: 3rem 0 1rem; }
+#how .log-head h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 0.35rem; }
+#how .log-head p { margin: 0; color: var(--muted); max-width: 40rem; }

@@ -24,7 +24,7 @@
     const weeks = Math.ceil(cells.length / 7);
     graph.style.setProperty("--weeks", weeks);
 
-    // Week the "FwdWorks starts here" marker points at (data-gh-start, YYYY-MM-DD).
+    // Week the "madebyfwd starts here" marker points at (data-gh-start, YYYY-MM-DD).
     const startIdx = card.dataset.ghStart ? days.findIndex((d) => d.date >= card.dataset.ghStart) : -1;
     const startWeek = startIdx < 0 ? -1 : Math.floor((startIdx + pad) / 7);
 
@@ -63,12 +63,12 @@
       frag.append(c);
     });
 
-    // "FwdWorks starts here" marker
+    // "madebyfwd starts here" marker
     if (startWeek >= 0) {
       const mark = document.createElement("span");
       mark.className = "gh-start hand";
       mark.style.gridColumn = startWeek + 2;
-      mark.textContent = "↓ FwdWorks starts here";
+      mark.textContent = "↓ madebyfwd starts here";
       frag.append(mark);
       graph.classList.add("has-start");
     }
