@@ -440,6 +440,8 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 /* the hero's right side: questions you can ask the growth toolkit from your AI assistant.
    The list is written twice; it scrolls up by one copy and starts over, so the loop has no seam. */
 .assistant { align-self: center; min-width: 0; }
+/* on wide screens, line the questions up with the headline and the launchpad button (the window fades at both edges, so it reaches a little past the button) */
+@media (min-width: 1000px) { .assistant { align-self: end; margin-bottom: 0.25rem; } .asks-window { height: 19rem; } }
 .asks-window { height: 17.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
 .asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; animation: asks-up 38s linear infinite; }
 .asks-window:hover .asks { animation-play-state: paused; }
