@@ -283,10 +283,10 @@ section { margin-bottom: 4.5rem; }
 .hero-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .hero-more:hover { text-decoration-color: var(--fg); }
 
-.founder { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-size: 0.86rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
-.founder img { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none; }
+.founder { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; white-space: nowrap; font-size: 0.9rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
+.founder img { width: 2.6rem; height: 2.6rem; border-radius: 50%; flex: none; border: 2px solid var(--lime); background: var(--card); box-shadow: 0 0 0 3px var(--bg); }
+.founder a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .founder strong { color: var(--fg); }
-.founder u { white-space: nowrap; color: var(--fg); font-weight: 600; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
 /* the launcher: one small tile per app */
 .launcher { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; }
@@ -437,20 +437,21 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 1.5rem 0 3rem; }
 @media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
-/* the hero's right side: your apps inside your AI assistant (example chat) */
-.assistant { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.2rem; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .25); }
+/* the hero's right side: what you can ask your AI assistant */
+.assistant { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.2rem; }
 @media (min-width: 1000px) { .assistant { display: block; } }
-.assistant-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.9rem; }
-.assistant-head .eyebrow { margin: 0; }
-.assistant-names b { padding: 0.15rem 0.55rem; border-radius: 999px; background: color-mix(in srgb, #d97757 18%, transparent); color: var(--fg); font-size: 0.75rem; }
-.chat { display: flex; flex-direction: column; gap: 0.55rem; }
-.msg { margin: 0; max-width: 88%; padding: 0.6rem 0.8rem; border-radius: 1rem; font-size: 0.88rem; line-height: 1.45; }
-.msg.you { align-self: flex-end; background: var(--lime); color: #111; border-bottom-right-radius: 0.3rem; }
-.msg.ai { align-self: flex-start; background: color-mix(in srgb, var(--fg) 6%, transparent); border-bottom-left-radius: 0.3rem; }
-.via { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.2rem; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
-.via img { width: 1rem; height: 1rem; border-radius: 0.25rem; }
-.assistant-foot { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
-.assistant-foot span { opacity: 0.7; }
+.works-with { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.6rem; }
+.works-with span { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 0.2rem; }
+.works-with b { padding: 0.2rem 0.65rem; border-radius: 999px; border: 1px solid var(--line-strong, var(--line)); background: var(--bg); font-size: 0.82rem; }
+.assistant h2 { margin: 0 0 0.8rem; font-size: 1.3rem; line-height: 1.25; }
+.asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.asks li { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--bg); }
+.asks img { width: 1.85rem; height: 1.85rem; border-radius: 0.5rem; object-fit: contain; flex: none; }
+.asks span { display: flex; flex-direction: column; min-width: 0; }
+.asks q { quotes: "\201C" "\201D"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.88rem; font-weight: 600; color: var(--fg); }
+.asks small { font-size: 0.75rem; color: var(--muted); }
+.assistant-foot { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); }
+.assistant-foot b { color: var(--fg); }
 .hero-grid .hero { padding: 0; margin: 0; }
 
 /* ---------- about page ---------- */
