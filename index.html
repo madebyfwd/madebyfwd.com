@@ -87,6 +87,12 @@
       </div>
     </section>
 
+    <!-- Source: assets/hero-icons/hero-icons.html (render command inside). -->
+    <picture class="hero-art" aria-hidden="true">
+      <source srcset="assets/hero-icons-dark.png" media="(prefers-color-scheme: dark)">
+      <img src="assets/hero-icons.png" alt="" width="640" height="560">
+    </picture>
+
     <section class="launcher" id="apps" aria-labelledby="launcher-title">
       <p class="eyebrow" id="launcher-title">The growth toolkit</p>
       <nav class="tiles" aria-label="Growth apps">
@@ -99,6 +105,7 @@
           <a class="tile" href="/awesome-tabs/" data-umami-event="launch-awesome-tabs"><img src="assets/logos/awesome-tabs.png" alt="" width="36" height="36"><span><strong>Awesome Tabs <i class="dot live" title="Live"></i><b class="free">Free</b></strong>Vertical tabs for Chrome</span></a>
           <a class="tile" href="/agentsidebar/" data-umami-event="launch-agent-sidebar"><img src="assets/logos/agentsidebar.svg" alt="" width="36" height="36"><span><strong>Agent Sidebar <i class="dot live" title="Live"></i><b class="free">Free</b></strong>Your Claude Code sessions</span></a>
       </nav>
+      <p class="eyebrow" id="bundle">Save when you bundle</p>
       <div class="together" aria-labelledby="together-title">
         <div class="together-head">
           <p class="together-kicker"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg> Better together</p>
@@ -159,7 +166,8 @@
   </section>
 
   <footer class="site-footer">
-    <span>Made with <span class="heart" aria-label="love">♥</span> by <a href="/">madebyfwd</a> · © 2026 FWD Studio Inc.</span>
+    <span>Made with <span class="heart" aria-label="love">♥</span> by <a href="/">madebyfwd</a></span>
+    <span>© 2026 FWD Studio Inc.</span>
   </footer>
 
 </div>

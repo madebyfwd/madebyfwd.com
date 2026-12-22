@@ -330,7 +330,8 @@ a.tile:hover { background: color-mix(in srgb, var(--lime) 14%, transparent); bor
 .together-gifts span { display: flex; flex-direction: column; min-width: 0; font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
 .together-gifts strong { font-size: 0.92rem; color: var(--fg); }
 @media (max-width: 760px) { .together-gifts { grid-template-columns: 1fr; } .together-arrow { transform: rotate(90deg); align-self: center; } .together-flow { flex-direction: column; align-items: stretch; } }
-.launcher .together + .eyebrow { margin-top: 1.25rem; }
+.launcher .together + .eyebrow, .launcher .tiles + .eyebrow { margin-top: 1.25rem; }
+.launcher #bundle + .together { margin-top: 0; }
 
 .pill.plus { background: var(--lime); color: #0a0a0a; }
 
@@ -413,8 +414,7 @@ a.tile:hover { background: color-mix(in srgb, var(--lime) 14%, transparent); bor
 .site-footer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  text-align: center;
+  justify-content: space-between;
   gap: 0.75rem;
   padding: 0 0 1.75rem;
   font-size: 0.85rem;
@@ -436,7 +436,10 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 /* ---------- hero + founder card on the right ---------- */
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 1.5rem 0 3rem; }
-@media (min-width: 1000px) { .hero-grid { padding: 1.5rem 0 4rem; } .hero-grid .hero .lede { max-width: 38rem; } }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
+.hero-art { display: none; }
+.hero-art img { display: block; width: 100%; height: auto; max-width: 30rem; margin-left: auto; }
+@media (min-width: 1000px) { .hero-art { display: block; } }
 .hero-grid .hero { padding: 0; margin: 0; }
 
 /* ---------- about page ---------- */
