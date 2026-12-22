@@ -621,14 +621,16 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 /* Quick signup at the top of the hero */
 .quick-signup { align-items: center; max-width: 30rem; margin: -0.6rem 0 2.5rem; --ring: var(--bg); }
-/* hello: Martin's line above the newsletter form, at the top of the hero */
-.hello { display: flex; align-items: flex-start; gap: 0.8rem; max-width: 32rem; margin: -0.4rem 0 2rem; }
-.hello > img { width: 3rem; height: 3rem; border-radius: 50%; flex: none; border: 2px solid var(--lime); background: var(--card); box-shadow: 0 0 0 3px var(--bg); }
-.hello > div { flex: 1; min-width: 0; }
-.hello p { margin: 0.15rem 0 0.5rem; font-size: 0.92rem; line-height: 1.4; color: var(--muted); }
-.hello p strong { color: var(--fg); }
-.hello p a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
-.hello .quick-signup { margin: 0; max-width: none; }
+/* hello: Martin's line, then the newsletter form, in one box at the top of the hero */
+.hello { max-width: 30rem; margin: -0.4rem 0 2rem; padding: 0.9rem; border: 1px solid var(--line); border-radius: 1.1rem; background: var(--card); }
+.hello-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.hello-top img { width: 2.9rem; height: 2.9rem; border-radius: 50%; flex: none; border: 2px solid var(--lime); background: var(--card); }
+.hello-top p { margin: 0; font-size: 0.92rem; line-height: 1.4; color: var(--muted); }
+.hello-top strong { color: var(--fg); }
+.hello-top a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.hello .quick-signup { margin: 0; max-width: none; flex-wrap: nowrap; }
+.hello .quick-signup input[type="email"] { flex: 1 1 auto; min-width: 0; }
+.hello .quick-signup:has(.signup-msg:not(:empty)) { flex-wrap: wrap; }
 .quick-signup .signup-icon { width: 2.4rem; height: 2.4rem; }
 .quick-signup .signup-icon .icon { width: 1.15rem; height: 1.15rem; }
 .quick-signup input[type="email"] { flex-basis: 10rem; }
