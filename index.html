@@ -79,7 +79,8 @@
         </form>
         </div>
       </div>
-      <h1 class="display">Grow your business.<br><span class="marker">Not your to-do list.</span></h1>
+      <!-- The word after "Grow your" rotates (script at the end of this page). Screen readers and reduced motion get "business". -->
+      <h1 class="display">Grow your <span class="rotate" aria-hidden="true"><span class="on">business.</span><span>revenue.</span><span>traffic.</span></span><span class="sr-only">business.</span><br><span class="marker">Not your to-do list.</span></h1>
       <p class="lede">
         Apps for founders and small teams. Get found, win customers, keep up with the admin and ship your
         product, without hiring
@@ -208,5 +209,18 @@
 
 
 <script src="newsletter.js" defer></script>
+<script>
+  // Rotate the word after "Grow your": business, revenue, traffic.
+  (function () {
+    var box = document.querySelector('.rotate');
+    if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var words = box.children, i = 0;
+    setInterval(function () {
+      words[i].classList.remove('on');
+      i = (i + 1) % words.length;
+      words[i].classList.add('on');
+    }, 2200);
+  })();
+</script>
 </body>
 </html>

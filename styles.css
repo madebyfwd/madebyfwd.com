@@ -708,3 +708,9 @@ body:has(.signup:not([hidden])) { padding-bottom: 9rem; }
 .dl-skip, .dl-close { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
 .dl-skip:hover, .dl-close:hover { color: var(--fg); }
 .dl-close { position: absolute; top: 0.6rem; right: 0.8rem; font-size: 1.5rem; line-height: 1; }
+
+/* "Grow your ___." The words share one grid cell, so the line keeps the width of the longest. */
+.rotate { display: inline-grid; vertical-align: bottom; }
+.rotate > span { grid-area: 1 / 1; opacity: 0; transform: translateY(0.25em); transition: opacity .45s ease, transform .45s ease; }
+.rotate > span.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rotate > span { transition: none; } }
