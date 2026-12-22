@@ -434,9 +434,9 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 /* ---------- hero + scrolling questions on the right ---------- */
 
-.hero-grid { display: grid; gap: 1.75rem; padding: 0.5rem 0 3rem; }
+.hero-grid { display: grid; gap: 1.75rem; padding: 2.5rem 0 3rem; }
 .hero-grid .launcher { margin-top: 1.25rem; }
-@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 0.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; margin-top: 2.75rem; } }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 4rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; margin-top: 2.75rem; } }
 /* the hero's right side: questions you can ask the growth toolkit from your AI assistant.
    The list is written twice; it scrolls up by one copy and starts over, so the loop has no seam. */
 .assistant { align-self: center; min-width: 0; }
@@ -636,30 +636,32 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
   position: fixed;
   z-index: 50;
   right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 25%;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 .signup[hidden] { display: none; }
 .signup-tab {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.95rem 0.5rem;
+  justify-content: center;
+  gap: 0.3rem;
+  width: 4.75rem;
+  height: 4.75rem;
+  padding: 0.4rem;
   border: 0;
-  border-radius: 0 0.8rem 0.8rem 0;
+  border-radius: 0.9rem 0 0 0.9rem;
   background: var(--lime);
   color: #0a0a0a;
-  font: 700 0.82rem var(--font-sans);
-  letter-spacing: 0.01em;
+  font: 700 0.72rem/1.1 var(--font-sans);
+  text-align: center;
   cursor: pointer;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  transition: width 0.15s;
 }
-.signup-tab .icon { width: 1rem; height: 1rem; transform: rotate(90deg); }
-.signup-tab:hover { padding-right: 0.65rem; }
+.signup-tab .icon { width: 1.3rem; height: 1.3rem; }
+.signup-tab:hover { width: 5.1rem; }
 .signup.open .signup-tab { display: none; }
 .signup-panel { display: none; }
 .signup.open .signup-panel {
@@ -701,7 +703,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 }
 .signup-close:hover { color: var(--fg); background: var(--soft); }
 /* on phones, the tab sits low on the right edge, out of the reading path */
-@media (max-width: 760px) { .signup { top: auto; bottom: 6rem; transform: none; } }
+@media (max-width: 760px) { .signup { top: auto; bottom: 6rem; } .signup-tab { width: 4rem; height: 4rem; font-size: 0.66rem; } .signup-tab:hover { width: 4rem; } }
 @media (max-width: 520px) {
   .signup-icon { width: 2.25rem; height: 2.25rem; }
   .signup-icon .icon { width: 1.1rem; height: 1.1rem; }
