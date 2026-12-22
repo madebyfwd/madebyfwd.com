@@ -432,7 +432,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
   .site-header nav { gap: 1rem; white-space: nowrap; }
 }
 
-/* ---------- hero + works-with card on the right ---------- */
+/* ---------- hero + scrolling questions on the right ---------- */
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 0.5rem 0 3rem; }
 .hero-grid .launcher { margin-top: 1.25rem; }
@@ -450,14 +450,6 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 .asks span { display: flex; flex-direction: column; min-width: 0; }
 .asks q { quotes: "\201C" "\201D"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.92rem; font-weight: 600; color: var(--fg); }
 .asks small { font-size: 0.75rem; color: var(--muted); }
-.works-with { margin: 0.8rem 0 0; }
-.works-with p { margin: 0 0 0.45rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.works-with ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.works-with li { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.7rem 0.25rem 0.5rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 0.85rem; font-weight: 700; }
-.works-with .icon { width: 1rem; height: 1rem; }
-.works-with .ai-claude { color: #d97757; }
-.works-with .ai-chatgpt { color: var(--fg); }
-.works-with .ai-gemini { color: #8e75b2; }
 @media (max-width: 999px) { .asks-window { height: 11.6rem; } }
 .hero-grid .hero { padding: 0; margin: 0; }
 
