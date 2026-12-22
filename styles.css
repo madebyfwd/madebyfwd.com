@@ -279,12 +279,12 @@ section { margin-bottom: 4.5rem; }
 
 /* ---------- hero, launcher, better together ---------- */
 
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.75rem; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.1rem; margin-top: 1.75rem; }
 .hero-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .hero-more:hover { text-decoration-color: var(--fg); }
 
-.founder { display: inline-flex; align-items: center; gap: 0.65rem; max-width: 16rem; font-size: 0.9rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
-.founder img { width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; }
+.founder { display: inline-flex; align-items: center; gap: 0.55rem; white-space: nowrap; font-size: 0.86rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
+.founder img { width: 2.5rem; height: 2.5rem; border-radius: 50%; flex: none; }
 .founder strong { color: var(--fg); }
 .founder u { white-space: nowrap; color: var(--fg); font-weight: 600; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
@@ -436,11 +436,21 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 /* ---------- hero + founder card on the right ---------- */
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 1.5rem 0 3rem; }
-@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
-.hero-art { display: none; }
-.hero-art img { display: block; width: 100%; height: auto; max-width: 30rem; margin-left: auto; }
-@media (min-width: 1000px) { .hero-art { display: block; } }
-@media (prefers-color-scheme: dark) { .hero-art { background: radial-gradient(closest-side at 62% 52%, rgb(163 230 53 / .22), transparent 75%); } }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
+/* the hero's right side: your apps inside your AI assistant (example chat) */
+.assistant { display: none; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.2rem; box-shadow: 0 18px 40px -24px rgb(0 0 0 / .25); }
+@media (min-width: 1000px) { .assistant { display: block; } }
+.assistant-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.9rem; }
+.assistant-head .eyebrow { margin: 0; }
+.assistant-names b { padding: 0.15rem 0.55rem; border-radius: 999px; background: color-mix(in srgb, #d97757 18%, transparent); color: var(--fg); font-size: 0.75rem; }
+.chat { display: flex; flex-direction: column; gap: 0.55rem; }
+.msg { margin: 0; max-width: 88%; padding: 0.6rem 0.8rem; border-radius: 1rem; font-size: 0.88rem; line-height: 1.45; }
+.msg.you { align-self: flex-end; background: var(--lime); color: #111; border-bottom-right-radius: 0.3rem; }
+.msg.ai { align-self: flex-start; background: color-mix(in srgb, var(--fg) 6%, transparent); border-bottom-left-radius: 0.3rem; }
+.via { display: flex; align-items: center; gap: 0.35rem; margin-bottom: 0.2rem; font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+.via img { width: 1rem; height: 1rem; border-radius: 0.25rem; }
+.assistant-foot { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--muted); }
+.assistant-foot span { opacity: 0.7; }
 .hero-grid .hero { padding: 0; margin: 0; }
 
 /* ---------- about page ---------- */
@@ -613,7 +623,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 @media (prefers-reduced-motion: reduce) { .signup-icon::after { animation: none; } }
 
 /* Quick signup at the top of the hero */
-.quick-signup { align-items: center; max-width: 30rem; margin: 1.25rem 0 2.25rem; --ring: var(--bg); }
+.quick-signup { align-items: center; max-width: 30rem; margin: -0.6rem 0 2.5rem; --ring: var(--bg); }
 .quick-signup .signup-icon { width: 2.4rem; height: 2.4rem; }
 .quick-signup .signup-icon .icon { width: 1.15rem; height: 1.15rem; }
 .quick-signup input[type="email"] { flex-basis: 10rem; }

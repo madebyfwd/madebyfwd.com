@@ -83,15 +83,24 @@
       </p>
       <div class="hero-cta">
         <a class="btn" href="#quick-email" data-umami-event="hero-launchpad" onclick="document.getElementById('quick-email').focus(); return false;">Get the launchpad <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="founder" href="/about/"><img src="assets/martin.png" alt="" width="44" height="44"><span><strong>Hi, I'm Martin.</strong> I build these apps solo, with AI. <u>My story</u></span></a>
+        <a class="founder" href="/about/"><img src="assets/martin.png" alt="" width="44" height="44"><span><strong>Hi, I'm Martin.</strong> I build these apps. <u>My story</u></span></a>
       </div>
     </section>
 
-    <!-- Source: assets/hero-icons/hero-icons.html (render command inside). -->
-    <picture class="hero-art" aria-hidden="true">
-      <source srcset="assets/hero-icons-dark.png" media="(prefers-color-scheme: dark)">
-      <img src="assets/hero-icons.png" alt="" width="640" height="560">
-    </picture>
+    <!-- Works with your AI assistant: an example chat, not real data. Only name an assistant once each app is checked there
+         (wmojito, fwdpublish, fwdvoyage and fwdsignal have MCP connectors; Claude is checked). -->
+    <aside class="assistant" aria-label="Example: your apps inside your AI assistant">
+      <p class="assistant-head"><span class="eyebrow">Works with your AI assistant</span><span class="assistant-names"><b>Claude</b></span></p>
+      <div class="chat">
+        <p class="msg you">How is my site doing this week?</p>
+        <p class="msg ai"><span class="via"><img src="assets/logos/wmojito.svg" alt="" width="16" height="16"> wmojito</span>
+          Search clicks are up on last week, and two articles are drafted for you to check.</p>
+        <p class="msg you">Any bills due before Friday?</p>
+        <p class="msg ai"><span class="via"><img src="assets/logos/fwdsignal.png" alt="" width="16" height="16"> fwdsignal</span>
+          One: the internet bill, due Thursday. Want me to add a reminder?</p>
+      </div>
+      <p class="assistant-foot">Connect wmojito, fwdpublish, fwdsignal and fwdvoyage once, then just ask. <span>Example chat.</span></p>
+    </aside>
 
     <section class="launcher" id="apps" aria-labelledby="launcher-title">
       <p class="eyebrow" id="launcher-title">The growth toolkit</p>
