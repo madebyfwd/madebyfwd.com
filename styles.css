@@ -158,8 +158,8 @@ img { display: block; }
 
 /* ---------- hero ---------- */
 
-.hero { padding: 3rem 0 2rem; margin-bottom: 0; }
-@media (min-width: 768px) { .hero { padding: 2.5rem 0 2.5rem; } }
+.hero { padding: 0.25rem 0 2rem; margin-bottom: 0; }
+@media (min-width: 768px) { .hero { padding: 0.25rem 0 2.5rem; } }
 
 .hero h1 .marker { font-size: clamp(1.35rem, calc(6.9vw - 0.2rem), 2.65rem); } /* a little smaller than "Grow your ___" */
 .hero h1 {
@@ -434,8 +434,8 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 /* ---------- hero + works-with card on the right ---------- */
 
-.hero-grid { display: grid; gap: 1.75rem; padding: 1.5rem 0 3rem; }
-@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
+.hero-grid { display: grid; gap: 1.75rem; padding: 0.5rem 0 3rem; }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 0.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
 /* the hero's right side: questions you can ask the growth toolkit from your AI assistant.
    The list is written twice; it scrolls up by one copy and starts over, so the loop has no seam. */
 .assistant { align-self: center; min-width: 0; }
@@ -628,7 +628,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 /* Quick signup at the top of the hero */
 .quick-signup { align-items: center; max-width: 30rem; margin: -0.6rem 0 2.5rem; --ring: var(--bg); }
 /* hello: Martin's avatar in front of the newsletter form, at the top of the hero */
-.hello { display: flex; align-items: center; gap: 0.6rem; max-width: 30rem; margin: 0 0 2.25rem; }
+.hello { display: flex; align-items: center; gap: 0.6rem; max-width: 30rem; margin: 0 0 3.5rem; }
 .hello-face { flex: none; display: block; border-radius: 50%; }
 .hello-face img { display: block; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 2px solid var(--lime); background: var(--card); }
 .hello .quick-signup { flex: 1; min-width: 0; margin: 0; max-width: none; flex-wrap: nowrap; }
