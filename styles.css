@@ -161,7 +161,7 @@ img { display: block; }
 .hero { padding: 3rem 0 2rem; margin-bottom: 0; }
 @media (min-width: 768px) { .hero { padding: 2.5rem 0 2.5rem; } }
 
-.hero h1 .marker { font-size: clamp(1.5rem, calc(7.6vw - 0.2rem), 3rem); } /* a little smaller than "Grow your ___" */
+.hero h1 .marker { font-size: clamp(1.35rem, calc(6.9vw - 0.2rem), 2.65rem); } /* a little smaller than "Grow your ___" */
 .hero h1 {
   font-size: clamp(1.6rem, calc(8.6vw - 0.2rem), 3.15rem); /* as big as "Grow your AI mentions." allows on one line */
   line-height: 1.08;
