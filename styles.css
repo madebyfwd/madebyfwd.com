@@ -636,7 +636,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
   position: fixed;
   z-index: 50;
   right: 1rem;
-  top: 25%;
+  top: 6rem; /* near the top, just under the header */
   display: flex;
   align-items: flex-start;
 }
@@ -659,6 +659,8 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
   font: 700 0.68rem/1 var(--font-sans);
   cursor: pointer;
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.15);
+  outline: 2px dotted var(--brand);
+  outline-offset: 3px;
   animation: signup-breathe 3.2s ease-in-out infinite alternate;
   transition: transform 0.15s;
 }
