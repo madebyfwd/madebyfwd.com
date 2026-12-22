@@ -283,17 +283,30 @@ section { margin-bottom: 4.5rem; }
 .hero-more { font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
 .hero-more:hover { text-decoration-color: var(--fg); }
 
-.founder-card { display: flex; gap: 1.25rem; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.5rem; }
-.founder-card > img { width: 6rem; height: 6rem; border-radius: 50%; flex: none; }
-.founder-card h2 { margin: 0 0 0.5rem; font-size: 1.6rem; line-height: 1.2; }
-.founder-card p { margin: 0 0 0.75rem; color: var(--muted); line-height: 1.55; }
-.founder-card p strong { color: var(--fg); }
-.founder-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin: 0 !important; }
-.founder-foot a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; color: var(--fg); text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 5px; }
-@media (max-width: 520px) { .founder-card { flex-direction: column; } .founder-card > img { width: 4.5rem; height: 4.5rem; } }
+.founder { display: inline-flex; align-items: center; gap: 0.65rem; max-width: 16rem; font-size: 0.9rem; line-height: 1.4; color: var(--muted); text-decoration: none; }
+.founder img { width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none; }
+.founder strong { color: var(--fg); }
+.founder u { white-space: nowrap; color: var(--fg); font-weight: 600; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
-.perks { display: flex; gap: 0.75rem; align-items: center; margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; border-radius: 1rem; background: color-mix(in srgb, var(--lime) 18%, transparent); line-height: 1.5; }
-.perks .icon { width: 1.4rem; height: 1.4rem; flex: none; }
+/* the launcher: one small tile per app */
+.launcher { background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; }
+.launcher .eyebrow { margin: 0 0 0.6rem; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; }
+.tile { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem; border-radius: 0.8rem; border: 1px solid transparent; color: inherit; text-decoration: none; transition: background .15s, border-color .15s; }
+a.tile:hover { background: color-mix(in srgb, var(--lime) 14%, transparent); border-color: var(--lime); }
+.tile img, .tile-icon { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; object-fit: contain; flex: none; }
+.tile-icon { display: grid; place-items: center; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.tile > span:last-child { display: flex; flex-direction: column; min-width: 0; font-size: 0.78rem; line-height: 1.3; color: var(--muted); }
+.tile strong { display: flex; align-items: center; gap: 0.35rem; font-size: 0.92rem; color: var(--fg); white-space: nowrap; }
+.tile .dot { width: 0.45rem; height: 0.45rem; border-radius: 50%; flex: none; background: #22c55e; }
+.tile .dot.beta { background: #f59e0b; }
+.tile .dot.idea { background: #94a3b8; }
+.tile.soon { opacity: 0.75; }
+.tiles.small .tile img, .tiles.small .tile-icon { width: 1.85rem; height: 1.85rem; }
+@media (max-width: 460px) { .tiles { grid-template-columns: 1fr; } }
+
+.perks { display: flex; gap: 0.65rem; align-items: center; margin: 0.9rem 0 1rem; padding: 0.7rem 0.9rem; border-radius: 0.9rem; background: color-mix(in srgb, var(--lime) 18%, transparent); font-size: 0.85rem; line-height: 1.45; }
+.perks .icon { width: 1.25rem; height: 1.25rem; flex: none; }
 
 .pill.plus { background: var(--lime); color: #0a0a0a; }
 

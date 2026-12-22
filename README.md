@@ -2,7 +2,7 @@
 
 Growth and productivity toolkit by **fwdworks**. Plain static site: no build step.
 
-- `index.html` is the home page: the headline with a short founder card, then the growth toolkit (the growth apps, with the wmojito/FwdPublish perks in one line, no prices), other madebyfwd apps, and tools by others that we recommend. Copy an `<a class="app">` block to add an app. Prices live on each app's own site.
+- `index.html` is the home page: the headline and a "Hi, I'm Martin" line next to the button, with a compact launcher beside it (one small tile per growth app, the wmojito/FwdPublish perks in one line, then other madebyfwd apps; no prices), then tools by others that we recommend. Copy an `<a class="app">` block to add an app. Prices live on each app's own site.
 - `about/index.html` is Martin's story, how we work and the build log. The story matches fwdbuilder.com/about.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).
 - `assets/logos/` holds the app logos.
