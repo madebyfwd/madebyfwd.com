@@ -29,6 +29,8 @@
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
     <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
     <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></symbol>
     <symbol id="i-panel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M13 8h4"/><path d="M13 12h4"/><path d="M13 16h4"/></symbol>
     <symbol id="i-file-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></symbol>
@@ -52,17 +54,12 @@
     </a>
     <nav>
       <a href="#apps">Apps</a>
-      <a href="#free">Free</a>
-      <a href="#open-source" class="hide-sm">Open source</a>
+      <a href="#other" class="hide-sm">Other apps</a>
       <a href="/about/">About</a>
     </nav>
   </header>
 
-  <!-- ================= HERO + PACKAGE =================
-       The fwdbuilder seats are fwdbuilder's D-042: 5 people free, 10 with a paid wmojito or FwdPublish plan.
-       $60 = 5 seats at $12 a month, paid yearly. Prices must match wmojito.com/pricing and fwdpublish.com.
-       FWD Signal and fwdbooks: an early invite for the buyer, sent by hand. Say "Included" only once both are open
-       to everyone (Google's Gmail verification) and priced. -->
+  <!-- ================= HERO + FOUNDER ================= -->
   <div class="hero-grid">
     <section class="hero">
       <form class="signup-form quick-signup" data-form="6b10ba3afbe6a3546c53776a" novalidate>
@@ -80,79 +77,47 @@
         product, without hiring
         for <span class="mark">each job.<svg aria-hidden="true"><use href="#underline"/></svg></span>
       </p>
-      <nav class="dock" aria-label="Our apps">
-        <a href="https://wmojito.com" target="_blank" rel="noopener" data-umami-event="dock-wmojito"><img src="assets/logos/wmojito.svg" alt="" width="36" height="36"><span><strong>wmojito</strong>Search traffic</span></a>
-        <a href="https://fwdpublish.com" target="_blank" rel="noopener" data-umami-event="dock-fwdpublish"><img src="assets/logos/fwdpublish.svg" alt="" width="36" height="36"><span><strong>FwdPublish</strong>Fact-checking</span></a>
-        <a href="https://fwdbuilder.com" target="_blank" rel="noopener" data-umami-event="dock-fwdbuilder"><img src="assets/logos/fwdbuilder-light.svg" alt="" width="36" height="36"><span><strong>fwdbuilder</strong>Product brain</span></a>
-        <a href="https://fwdsignal.com" target="_blank" rel="noopener" data-umami-event="dock-fwd-signal"><img src="assets/logos/fwdsignal.png" alt="" width="36" height="36"><span><strong>FWD Signal</strong>Your to-do list</span></a>
-        <a href="https://fwdbooks.com" target="_blank" rel="noopener" data-umami-event="dock-fwdbooks"><img src="assets/logos/fwdbooks.svg" alt="" width="36" height="36"><span><strong>fwdbooks</strong>Your books</span></a>
-        <a href="/awesome-tabs/" data-umami-event="dock-awesome-tabs"><img src="assets/logos/awesome-tabs.png" alt="" width="36" height="36"><span><strong>Awesome Tabs</strong>Chrome tabs</span></a>
-      </nav>
       <div class="hero-cta">
-        <a class="btn" href="#apps">See all the apps <svg class="icon"><use href="#i-arrow"/></svg></a>
-        <a class="founder" href="/about/"><img src="assets/martin.png" alt="" width="40" height="40"><span>Made by Martin, a solo founder in Montréal. <u>My story</u></span></a>
+        <a class="btn" href="#apps">See the apps <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a class="hero-more" href="#other">Other madebyfwd apps</a>
       </div>
     </section>
 
-    <aside class="package" id="package" aria-labelledby="package-title">
-      <p class="eyebrow">The growth package</p>
-      <h2 class="display" id="package-title">Buy one growth app. <span class="marker">Your team gets fwdbuilder.</span></h2>
-      <p class="package-step">Pick one, or both</p>
-      <ul class="package-list">
-        <li>
-          <img src="assets/logos/wmojito.svg" alt="" width="40" height="40">
-          <div><strong>wmojito</strong><p>A weekly plan for your search traffic, with the articles drafted.</p></div>
-          <span class="package-price"><b>$250</b> a month</span>
-        </li>
-        <li>
-          <img src="assets/logos/fwdpublish.svg" alt="" width="40" height="40">
-          <div><strong>FwdPublish</strong><p>Every article fact-checked, then published on your site.</p></div>
-          <span class="package-price"><b>$250</b> a month</span>
-        </li>
-      </ul>
-      <p class="package-step">Either one comes with</p>
-      <ul class="package-list">
-        <li>
-          <img src="assets/logos/fwdbuilder-light.svg" alt="" width="40" height="40">
-          <div><strong>fwdbuilder for 10 people</strong><p>For your team. 5 more free seats than usual, worth $60 a month.</p></div>
-          <span class="pill plus">Included</span>
-        </li>
-        <li>
-          <img src="assets/logos/fwdsignal.png" alt="" width="40" height="40">
-          <div><strong>FWD Signal</strong><p>For you. The to-do list that writes itself from your inbox.</p></div>
-          <span class="pill plus">Early invite</span>
-        </li>
-        <li>
-          <img src="assets/logos/fwdbooks.svg" alt="" width="40" height="40">
-          <div><strong>fwdbooks</strong><p>For your books. Receipts found and filed, in Canada only.</p></div>
-          <span class="pill plus">Early invite</span>
-        </li>
-      </ul>
-      <a class="btn" href="https://wmojito.com/pricing" target="_blank" rel="noopener" data-umami-event="growth-package">Try wmojito free for 14 days <svg class="icon"><use href="#i-arrow"/></svg></a>
-      <p class="package-fine">Then $250 a month. Cancel anytime. Or <a href="https://fwdpublish.com" target="_blank" rel="noopener" data-umami-event="growth-package-fwdpublish">check your first page free with FwdPublish</a>. Perks start with your paid plan.</p>
+    <aside class="founder-card" aria-labelledby="founder-title">
+      <img src="assets/martin.png" alt="Drawing of Martin, smiling" width="96" height="96">
+      <div>
+        <h2 class="display" id="founder-title">Hi, I'm <span class="marker">Martin.</span></h2>
+        <p>
+          I co-founded and sold <strong>iWeb</strong> and <strong>Wealthica</strong>, the second to
+          <strong>Wealthsimple</strong>. Now I build these apps on my own, with a crew of AI agents: the tools
+          I need to run a business without a big team.
+        </p>
+        <p class="founder-foot"><span class="hand">That's the "we" 🤖</span> <a href="/about/">My story <svg class="icon"><use href="#i-arrow"/></svg></a></p>
+      </div>
     </aside>
   </div>
 
   <!--
-    Four shelves: paid apps (grouped by job), free apps, open source, and other people's tools we recommend.
-    To add an app: copy an <a class="app"> block into its shelf. Not online yet? Use <div class="app"> without the link.
-    Status pills: class="pill live" | "pill beta" | "pill idea". Prices must match each app's own site.
+    The growth apps are the package. Prices live on each app's own site, not here.
+    Perks (fwdbuilder D-042: 5 people free, 10 with a paid wmojito or FwdPublish plan). FWD Signal and fwdbooks:
+    an early invite for the buyer, sent by hand; say "included" only once both are open to everyone and priced.
+    To add an app: copy an <a class="app"> block. Not online yet? Use <div class="app"> without the link.
+    Status pills: class="pill live" | "pill beta" | "pill idea".
   -->
 
-  <!-- ================= PAID APPS ================= -->
+  <!-- ================= GROWTH APPS ================= -->
   <section id="apps">
     <div class="section-head">
-      <p class="eyebrow">Paid apps</p>
+      <p class="eyebrow">The growth toolkit</p>
       <h2 class="display">Apps that <span class="marker">do the work</span></h2>
-      <p class="section-lede">Each one takes a job off your plate and works on its own. Start with the one that's slowing you down.</p>
+      <p class="section-lede">Each one takes a job off your plate. Start with the one that's slowing you down, and add the others as you grow.</p>
     </div>
 
-    <div class="job" id="grow">
-      <div class="job-head">
-        <h3 class="display">Get found</h3>
-        <p>Show up when customers search, with articles you can stand behind.</p>
-      </div>
-      <div class="apps">
+    <p class="perks"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>
+      <span><strong>Better together.</strong> With wmojito or FwdPublish, your team gets fwdbuilder for 10 people, and you get an early invite to FWD Signal and fwdbooks.</span></p>
+
+    <div class="apps">
+
 
       <a class="app" href="https://wmojito.com" target="_blank" rel="noopener">
         <div class="app-top">
@@ -161,7 +126,6 @@
         </div>
         <div class="app-pills">
               <span class="pill live"><span class="dot"></span>Live</span>
-              <span class="pill">$250 a month</span>
               <span class="pill">14 days free</span>
             </div>
         <p class="app-tag">We grow your search traffic. You take care of your customers.</p>
@@ -176,6 +140,7 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-sprout"/></svg>
       </a>
 
+
       <a class="app" href="https://fwdpublish.com" target="_blank" rel="noopener">
         <div class="app-top">
           <div class="app-logo"><img src="assets/logos/fwdpublish.svg" alt="" width="56" height="56"></div>
@@ -184,7 +149,6 @@
         <div class="app-pills">
               <span class="pill live"><span class="dot"></span>Live</span>
               <span class="pill">First page free</span>
-              <span class="pill">Then $250 a month</span>
             </div>
         <p class="app-tag">Content Trust for AI-assisted articles.</p>
         <p class="app-desc">
@@ -198,122 +162,6 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-file-up"/></svg>
       </a>
 
-      </div>
-    </div>
-
-    <div class="job" id="win">
-      <div class="job-head">
-        <h3 class="display">Win customers</h3>
-        <p>Start the conversation, and be there when they answer.</p>
-      </div>
-      <div class="apps">
-
-      <!-- No public site yet: divs, not links. Today fwdoutreach runs on Martin's Mac only, and fwdchat has no AI answers. -->
-      <div class="app">
-        <div class="app-top">
-          <div class="app-logo pad"><img src="assets/logos/fwdoutreach.svg" alt="" width="40" height="40"></div>
-          <h3 class="app-name display"><span class="marker">fwdoutreach</span></h3>
-        </div>
-        <div class="app-pills">
-              <span class="pill beta"><span class="dot"></span>In the making</span>
-            </div>
-        <p class="app-tag">Personal outreach, without dropping a lead.</p>
-        <p class="app-desc">
-          Every day, see who to write to next, with a draft ready. You read it and send it from your own
-          mailbox, and when someone replies, their follow-ups stop.
-        </p>
-        <div class="app-foot">
-          <span class="app-note">you always click Send ✋</span>
-        </div>
-        <svg class="ghost" aria-hidden="true"><use href="#i-mail"/></svg>
-      </div>
-
-      <div class="app">
-        <div class="app-top">
-          <div class="app-logo"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg></div>
-          <h3 class="app-name display"><span class="marker">fwdchat</span></h3>
-        </div>
-        <div class="app-pills">
-              <span class="pill beta"><span class="dot"></span>In the making</span>
-            </div>
-        <p class="app-tag">AI chat for your website, with you one message away.</p>
-        <p class="app-desc">
-          We're building an AI that answers visitors from content you approve, and goes quiet
-          when you step in. You follow every conversation and reply from Slack.
-        </p>
-        <div class="app-foot">
-          <span class="app-note">a human when it counts 💬</span>
-        </div>
-        <svg class="ghost" aria-hidden="true"><use href="#i-chat"/></svg>
-      </div>
-
-      </div>
-    </div>
-
-    <div class="job" id="run">
-      <div class="job-head">
-        <h3 class="display">Stay on top</h3>
-        <p>The admin that eats your evenings, pulled out of your inbox.</p>
-      </div>
-      <div class="apps">
-
-      <a class="app" href="https://fwdsignal.com" target="_blank" rel="noopener">
-        <div class="app-top">
-          <div class="app-logo"><img src="assets/logos/fwdsignal.png" alt="" width="56" height="56"></div>
-          <h3 class="app-name display"><span class="marker">FWD Signal</span></h3>
-        </div>
-        <div class="app-pills">
-              <span class="pill beta"><span class="dot"></span>Private beta</span>
-              <span class="pill">Free while in beta</span>
-              <span class="pill plus">Early invite with wmojito or FwdPublish</span>
-            </div>
-        <p class="app-tag">The founder's to-do list that writes itself.</p>
-        <p class="app-desc">
-          Made for you, not for the whole team. It reads your email and pulls out the tasks, the bills to pay
-          and the deliveries on their way, so nothing slips.
-        </p>
-        <div class="app-foot">
-          <span class="app-link">fwdsignal.com <svg class="icon"><use href="#i-arrow"/></svg></span>
-          <span class="app-note">inbox in, tasks out 📥</span>
-        </div>
-        <svg class="ghost" aria-hidden="true"><use href="#i-zap"/></svg>
-      </a>
-
-      <a class="app" href="https://fwdbooks.com" target="_blank" rel="noopener">
-        <div class="app-top">
-          <div class="app-logo"><img src="assets/logos/fwdbooks.svg" alt="" width="56" height="56"></div>
-          <h3 class="app-name display"><span class="marker">fwdbooks</span></h3>
-        </div>
-        <div class="app-pills">
-              <span class="pill beta"><span class="dot"></span>Invite only</span>
-              <span class="pill">Canada</span>
-              <span class="pill plus">Early invite with wmojito or FwdPublish</span>
-            </div>
-        <p class="app-tag">The books, kept from your inbox.</p>
-        <p class="app-desc">
-          fwdbooks finds the receipts already in your Gmail and files each one in the right company,
-          and claims back the GST and QST. You check and post.
-        </p>
-        <div class="app-foot">
-          <span class="app-link">fwdbooks.com <svg class="icon"><use href="#i-arrow"/></svg></span>
-          <span class="app-note">bye, receipt folder 👋</span>
-        </div>
-        <svg class="ghost" aria-hidden="true"><use href="#i-chart"/></svg>
-      </a>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= FREE APPS ================= -->
-  <section id="free">
-    <div class="section-head">
-      <p class="eyebrow">Free apps</p>
-      <h2 class="display">Yours to use, <span class="marker">free</span></h2>
-      <p class="section-lede">Useful on their own, whether or not you ever buy anything from us.</p>
-    </div>
-
-    <div class="apps">
 
       <a class="app" href="https://fwdbuilder.com" target="_blank" rel="noopener">
         <div class="app-top">
@@ -339,6 +187,51 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-bot"/></svg>
       </a>
 
+
+      <a class="app" href="https://fwdsignal.com" target="_blank" rel="noopener">
+        <div class="app-top">
+          <div class="app-logo"><img src="assets/logos/fwdsignal.png" alt="" width="56" height="56"></div>
+          <h3 class="app-name display"><span class="marker">FWD Signal</span></h3>
+        </div>
+        <div class="app-pills">
+              <span class="pill beta"><span class="dot"></span>Private beta</span>
+              <span class="pill">Free while in beta</span>
+            </div>
+        <p class="app-tag">The founder's to-do list that writes itself.</p>
+        <p class="app-desc">
+          Made for you, not for the whole team. It reads your email and pulls out the tasks, the bills to pay
+          and the deliveries on their way, so nothing slips.
+        </p>
+        <div class="app-foot">
+          <span class="app-link">fwdsignal.com <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="app-note">inbox in, tasks out 📥</span>
+        </div>
+        <svg class="ghost" aria-hidden="true"><use href="#i-zap"/></svg>
+      </a>
+
+
+      <a class="app" href="https://fwdbooks.com" target="_blank" rel="noopener">
+        <div class="app-top">
+          <div class="app-logo"><img src="assets/logos/fwdbooks.svg" alt="" width="56" height="56"></div>
+          <h3 class="app-name display"><span class="marker">fwdbooks</span></h3>
+        </div>
+        <div class="app-pills">
+              <span class="pill beta"><span class="dot"></span>Invite only</span>
+              <span class="pill">Canada</span>
+            </div>
+        <p class="app-tag">The books, kept from your inbox.</p>
+        <p class="app-desc">
+          fwdbooks finds the receipts already in your Gmail and files each one in the right company,
+          and claims back the GST and QST. You check and post.
+        </p>
+        <div class="app-foot">
+          <span class="app-link">fwdbooks.com <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="app-note">bye, receipt folder 👋</span>
+        </div>
+        <svg class="ghost" aria-hidden="true"><use href="#i-chart"/></svg>
+      </a>
+
+
       <a class="app" href="/awesome-tabs/">
         <div class="app-top">
           <div class="app-logo pad"><img src="assets/logos/awesome-tabs.png" alt="" width="40" height="40"></div>
@@ -359,18 +252,6 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-panel"/></svg>
       </a>
 
-    </div>
-  </section>
-
-  <!-- ================= OPEN SOURCE ================= -->
-  <section id="open-source">
-    <div class="section-head">
-      <p class="eyebrow">Open source</p>
-      <h2 class="display">Take it, <span class="marker">change it</span></h2>
-      <p class="section-lede">Small tools we made for our own work. The code is on GitHub.</p>
-    </div>
-
-    <div class="apps">
 
       <a class="app" href="/agentsidebar/">
         <div class="app-top">
@@ -394,29 +275,53 @@
         <svg class="ghost" aria-hidden="true"><use href="#i-terminal"/></svg>
       </a>
 
-      <a class="app" href="https://github.com/madebyfwd/fwdbuilder-plugin" target="_blank" rel="noopener">
+    </div>
+  </section>
+
+  <!-- ================= OTHER APPS ================= -->
+  <section id="other">
+    <div class="section-head">
+      <p class="eyebrow">Other madebyfwd apps</p>
+      <h2 class="display">Made here, <span class="marker">for life outside work</span></h2>
+      <p class="section-lede">Not part of the growth toolkit, but built the same way.</p>
+    </div>
+
+    <div class="apps">
+
+      <a class="app" href="https://fwdvoyage.com" target="_blank" rel="noopener">
         <div class="app-top">
-          <div class="app-logo"><picture>
-            <source srcset="assets/logos/fwdbuilder-dark.svg" media="(prefers-color-scheme: dark)">
-            <img src="assets/logos/fwdbuilder-light.svg" alt="" width="56" height="56">
-          </picture></div>
-          <h3 class="app-name display"><span class="marker">fwdbuilder plugin</span></h3>
+          <div class="app-logo"><img src="assets/logos/fwdvoyage.svg" alt="" width="56" height="56"></div>
+          <h3 class="app-name display"><span class="marker">FwdVoyage</span></h3>
         </div>
         <div class="app-pills">
-              <span class="pill live"><span class="dot"></span>Live</span>
-              <span class="pill">MIT</span>
-              <span class="pill">Claude Code</span>
+              <span class="pill beta"><span class="dot"></span>Invite only</span>
+              <span class="pill">Web app</span>
             </div>
-        <p class="app-tag">Your sessions, turned into a shared roadmap.</p>
+        <p class="app-tag">Your next trip, planned around how you travel.</p>
         <p class="app-desc">
-          Picks out what's next, the open questions and the decisions from your Claude Code sessions, and
-          sends them to fwdbuilder. Transcripts never leave your computer.
+          Connect Gmail and every past trip lands on your map. FwdVoyage learns how you like to travel
+          and shapes the next plan around it, for family, solo and work trips.
         </p>
         <div class="app-foot">
-          <span class="app-link">See it on GitHub <svg class="icon"><use href="#i-arrow"/></svg></span>
+          <span class="app-link">fwdvoyage.com <svg class="icon"><use href="#i-arrow"/></svg></span>
         </div>
-        <svg class="ghost" aria-hidden="true"><use href="#i-github"/></svg>
+        <svg class="ghost" aria-hidden="true"><use href="#i-map"/></svg>
       </a>
+
+      <div class="app">
+        <div class="app-top">
+          <div class="app-logo"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></div>
+          <h3 class="app-name display"><span class="marker">FwdHome Studio</span></h3>
+        </div>
+        <div class="app-pills">
+              <span class="pill idea"><span class="dot"></span>In the making</span>
+            </div>
+        <p class="app-tag">Build your home. Keep it all together.</p>
+        <p class="app-desc">
+          Plans, 3D models, materials, budgets and decisions for your build or renovation, organized room by room.
+        </p>
+        <svg class="ghost" aria-hidden="true"><use href="#i-house"/></svg>
+      </div>
 
     </div>
   </section>
