@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- 3D app icons for the homepage hero (right of the headline). Transparent background; light and dark (add #dark).
+<!-- The 3D madebyfwd icon (black, green arrow) for the homepage hero, right of the headline. Transparent background; #dark only deepens the shadow.
      chrome --headless=new --hide-scrollbars --allow-file-access-from-files --default-background-color=00000000 --window-size=640,560 --force-device-scale-factor=2 --screenshot=../hero-icons.png "file://$PWD/hero-icons.html"
      and the same with #dark for ../hero-icons-dark.png. Logos come from ../apps-banner/logos. -->
 <html><head><meta charset="utf-8"><style>
@@ -15,13 +15,7 @@
 <script>
 // [file, left, top, size, rotateX, rotateY, rotateZ]
 const tiles = [
-  ["wmojito",         36,   44, 150,  36, -24,  14],
-  ["fwdpublish",     398,   18, 140,  36,  24, -14],
-  [location.hash === "#dark" ? "madebyfwd-lime" : "madebyfwd", 212,  176, 200,  28,  28,  10],
-  ["fwdbuilder",      26,  300, 140,  32,  26, -12],
-  ["fwdsignal.png",  440,  250, 140,  34, -26,  10],
-  ["fwdbooks",       214,  400, 130,  32, -28,   9],
-  ["awesome-tabs",   230,   10, 115,  30, -26,  14],
+  ["madebyfwd", 150, 120, 300, 28, 28, 10],
 ];
 const c = document.getElementById("c");
 for (const [f, x, y, s, rx, ry, rz] of tiles) {

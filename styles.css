@@ -440,6 +440,7 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 .hero-art { display: none; }
 .hero-art img { display: block; width: 100%; height: auto; max-width: 30rem; margin-left: auto; }
 @media (min-width: 1000px) { .hero-art { display: block; } }
+@media (prefers-color-scheme: dark) { .hero-art { background: radial-gradient(closest-side at 62% 52%, rgb(163 230 53 / .22), transparent 75%); } }
 .hero-grid .hero { padding: 0; margin: 0; }
 
 /* ---------- about page ---------- */
