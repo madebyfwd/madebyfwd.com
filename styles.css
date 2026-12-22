@@ -435,7 +435,8 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 /* ---------- hero + works-with card on the right ---------- */
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 0.5rem 0 3rem; }
-@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 0.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
+.hero-grid .launcher { margin-top: 1.25rem; }
+@media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 0.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; margin-top: 2.75rem; } }
 /* the hero's right side: questions you can ask the growth toolkit from your AI assistant.
    The list is written twice; it scrolls up by one copy and starts over, so the loop has no seam. */
 .assistant { align-self: center; min-width: 0; }
