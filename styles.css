@@ -436,21 +436,24 @@ body:has(.signup:not([hidden])) .apps-banner { margin-bottom: -9rem; padding-bot
 
 .hero-grid { display: grid; gap: 1.75rem; padding: 1.5rem 0 3rem; }
 @media (min-width: 1000px) { .hero-grid { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: center; column-gap: 2.5rem; padding: 1.5rem 0 4rem; } .hero-grid .launcher { grid-column: 1 / -1; } }
-/* the hero's right side: what you can ask your AI assistant */
-.assistant { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.1rem 1.2rem; }
-@media (max-width: 999px) { .assistant .asks { display: none; } .assistant h2 { margin-bottom: 0.4rem; } }
-.works-with { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0 0 0.6rem; }
-.works-with span { white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 0.2rem; }
-.works-with b { padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--line-strong, var(--line)); background: var(--bg); font-size: 0.82rem; }
-.assistant h2 { margin: 0 0 0.8rem; font-size: 1.3rem; line-height: 1.25; }
-.asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
-.asks li { display: flex; align-items: center; gap: 0.65rem; padding: 0.45rem 0.7rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--bg); }
-.asks img { width: 1.85rem; height: 1.85rem; border-radius: 0.5rem; object-fit: contain; flex: none; }
+/* the hero's right side: questions you can ask the growth toolkit from your AI assistant.
+   The list is written twice; it scrolls up by one copy and starts over, so the loop has no seam. */
+.assistant { align-self: center; min-width: 0; }
+.assistant h2 { margin: 0 0 0.9rem; font-size: 1.45rem; line-height: 1.25; }
+.asks-window { height: 17.5rem; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
+.asks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; animation: asks-up 38s linear infinite; }
+.asks-window:hover .asks { animation-play-state: paused; }
+@keyframes asks-up { to { transform: translateY(calc(-50% - 0.25rem)); } }
+@media (prefers-reduced-motion: reduce) { .asks { animation: none; } }
+.asks li { display: flex; align-items: center; gap: 0.7rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 0.9rem; background: var(--card); }
+.asks img { width: 2rem; height: 2rem; border-radius: 0.5rem; object-fit: contain; flex: none; }
 .asks span { display: flex; flex-direction: column; min-width: 0; }
-.asks q { quotes: "\201C" "\201D"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.88rem; font-weight: 600; color: var(--fg); }
+.asks q { quotes: "\201C" "\201D"; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.92rem; font-weight: 600; color: var(--fg); }
 .asks small { font-size: 0.75rem; color: var(--muted); }
-.assistant-foot { margin: 0.9rem 0 0; font-size: 0.82rem; color: var(--muted); }
-.assistant-foot b { color: var(--fg); }
+.works-with { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; margin: 0.9rem 0 0; }
+.works-with span { white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 0.2rem; }
+.works-with b { padding: 0.15rem 0.55rem; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 0.82rem; }
+@media (max-width: 999px) { .asks-window { height: 11.6rem; } }
 .hero-grid .hero { padding: 0; margin: 0; }
 
 /* ---------- about page ---------- */
