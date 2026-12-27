@@ -1,0 +1,24 @@
+{
+  "intro": {
+    "text": "Small businesses have the same jobs to do as big ones.",
+    "title": "Why a toolkit?",
+    "url": "https://madebyfwd.com/about/"
+  },
+  "apps": [
+    { "id": "wmojito", "name": "wmojito", "line": "Search traffic, drafted", "url": "https://wmojito.com", "icon": "https://madebyfwd.com/assets/logos/wmojito.svg" },
+    { "id": "fwdpublish", "name": "fwdpublish", "line": "Fact-checked articles", "url": "https://fwdpublish.com", "icon": "https://madebyfwd.com/assets/logos/fwdpublish.svg" },
+    { "id": "fwdbuilder", "name": "fwdbuilder", "line": "Build with AI, as a team", "note": "Free up to 5", "url": "https://fwdbuilder.com", "icon": "https://madebyfwd.com/assets/logos/fwdbuilder-light.svg" },
+    { "id": "fwdsignal", "name": "fwdsignal", "line": "Your inbox, as a to-do list", "note": "Invite only", "url": "https://fwdsignal.com", "icon": "https://madebyfwd.com/assets/logos/fwdsignal.png" },
+    { "id": "fwdbooks", "name": "fwdbooks", "line": "Receipts filed, taxes back", "note": "Invite only", "url": "https://fwdbooks.com", "icon": "https://madebyfwd.com/assets/logos/fwdbooks.svg" }
+  ],
+  "tools": [
+    { "name": "Awesome Tabs", "line": "Vertical tabs for Chrome", "url": "https://madebyfwd.com/awesome-tabs/", "icon": "https://madebyfwd.com/assets/logos/awesome-tabs.png" },
+    { "name": "Agent Sidebar", "line": "Your Claude Code sessions", "url": "https://madebyfwd.com/agentsidebar/", "icon": "https://madebyfwd.com/assets/logos/agentsidebar.svg" },
+    { "name": "Save to wmojito", "line": "Browser extension for wmojito", "url": "https://app.wmojito.com/links", "icon": "https://madebyfwd.com/assets/logos/wmojito.svg", "only": ["wmojito"] }
+  ],
+  "read": {
+    "title": "Claude Code usage limit: how to stop hitting it",
+    "url": "https://fwdbuilder.com/blog/how-to-stop-hitting-claude-code-s-limits-5-hour-and-weekly"
+  },
+  "launchpad": { "title": "Open the launchpad", "url": "https://launch.madebyfwd.com/login" }
+}
