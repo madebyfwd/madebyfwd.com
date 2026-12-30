@@ -6,7 +6,7 @@
   var KEY = "mbf-signup-hidden";
   var bar = document.getElementById("signup");
 
-  // The side panel: the tab opens it, the close button and Escape close it. "Get the launchpad" opens it too.
+  // The side panel: the tab opens it, the close button and Escape close it.
   function setOpen(open) {
     if (!bar) return;
     bar.hidden = false;
@@ -19,7 +19,7 @@
     try { localStorage.setItem(KEY, "1"); } catch (e) {}
   }
   if (bar) {
-    // Once someone has signed up on this browser, the tab stays away (the launchpad button can still open it).
+    // Once someone has signed up on this browser, the tab stays away.
     try { if (localStorage.getItem(KEY)) bar.hidden = true; } catch (e) {}
     bar.querySelector(".signup-tab").addEventListener("click", function () { setOpen(true); });
     bar.querySelector(".signup-close").addEventListener("click", function () { setOpen(false); });

@@ -2,7 +2,9 @@
 
 Growth and productivity toolkit by **fwdworks**. Plain static site: no build step.
 
-- `index.html` is the home page: the headline and a "Hi, I'm Martin" line next to the button, with a compact launcher beside it (one small tile per growth app, the wmojito/fwdpublish perks in one line, then other madebyfwd apps; no prices), then tools by others that we recommend. Copy an `<a class="app">` block to add an app. Prices live on each app's own site.
+- `index.html` is the home page: a question, the apps by job, the app icons, and what shipped this week. Copy an `<li class="job">` to add an app. Prices live on each app's own site: here, only what's free, open or by invite.
+- "Shipped this week" is picked by hand, newest first. When the newest entry is over a week old, its title becomes "Shipped lately" by itself.
+- `home.css` styles the home page only. `theme.js` is the light and dark switch, on every page; without a choice, the device decides.
 - `about/index.html` is Martin's story, how we work and the build log. The story matches fwdbuilder.com/about.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).
 - `assets/logos/` holds the app logos.
@@ -19,7 +21,7 @@ Deploy: any static host (Cloudflare Pages, Netlify, GitHub Pages). Point it at t
 ## toolkit.json
 
 What the growth toolkit bar at the top of the apps shows (wmojito first): the apps, the free tools, the "Worth a read"
-post and the launchpad link. Change it here and every app follows within about an hour, without a deploy.
+post and the link to wmojito's All sites page (`launchpad`). Change it here and every app follows within about an hour, without a deploy.
 
 - `read`: one post from any of our blogs, picked by hand. Set it to `null` to show none.
 - `note`: the small label beside an app ("Invite only", "Free up to 5"). Leave it out for none.

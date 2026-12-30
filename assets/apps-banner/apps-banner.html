@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<!-- App icons banner for the madebyfwd.com footer, light and dark (add #dark to the URL). Same layout as ~/Dev/socials/profile-cover/cover-dark-notext.html.
-     chrome --headless --hide-scrollbars --allow-file-access-from-files --window-size=1584,396 --force-device-scale-factor=2 --screenshot=dark@2x.png "file://$PWD/apps-banner.html#dark", then ffmpeg -i dark@2x.png -vf scale=2400:-1 -q:v 4 ../apps-banner.jpg (and scale=1200 for ../apps-banner-1200.jpg). Without #dark you get a light version. -->
+<!-- App icons banner for the madebyfwd.com home page, light and dark (add #dark to the URL). Same layout as ~/Dev/socials/profile-cover/cover-dark-notext.html.
+     chrome --headless --hide-scrollbars --allow-file-access-from-files --window-size=1584,396 --force-device-scale-factor=2 --screenshot=dark@2x.png "file://$PWD/apps-banner.html#dark", then ffmpeg -i dark@2x.png -vf scale=2400:-1 -q:v 4 ../apps-banner.jpg (and scale=1200 for ../apps-banner-1200.jpg). Without #dark you get the light version: ../apps-banner-light.jpg and ../apps-banner-light-1200.jpg. -->
 <html><head><meta charset="utf-8"><style>
   html,body{margin:0}
   .c{position:relative;width:1584px;height:396px;overflow:hidden;
-     background:radial-gradient(ellipse 800px 380px at 50% 40%, rgb(163 230 53 / .12), transparent 70%), #fafafa}
-  .dark .c{background:radial-gradient(ellipse 800px 380px at 50% 40%, rgb(163 230 53 / .12), transparent 70%), #0c0c0c}
+     background:radial-gradient(ellipse 780px 270px at 50% 50%, rgb(163 230 53 / .12), transparent 70%), #fafafa}
+  .dark .c{background:radial-gradient(ellipse 780px 270px at 50% 50%, rgb(163 230 53 / .12), transparent 70%), #0c0c0c}
   .t{position:absolute;transform-style:preserve-3d}
   .t img.png{border-radius:22%}
   .t img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden}
@@ -19,7 +19,7 @@ const tiles = [
   ["fwdbuilder",     250,  150, 180,  32,  26, -12],
   ["fwdpublish",     465,   10, 180,  38,  22, -16],
   [location.hash === "#dark" ? "madebyfwd-lime" : "madebyfwd", 690,   85, 200,  30,  30,  12],
-  ["fwdsignal.png",  925,    0, 180,  34, -26,  10],
+  ["fwdsignal",       925,   16, 180,  34, -26,  10],
   ["fwdbooks",      1125,  150, 185,  32, -28,   9],
   ["awesome-tabs",  1345,   15, 190,  30, -26,  14],
 ];
