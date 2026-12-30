@@ -1,43 +1,44 @@
 <!DOCTYPE html>
 <!-- Source for og-image.png (1200x630), the link preview image for madebyfwd.com. Render with headless Chrome:
-     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=og-image.png og-image.html -->
+     chrome --headless --hide-scrollbars --window-size=1200,630 --screenshot=og-image.png og-image.html
+     After a change, raise ?v= on og:image in index.html and about/index.html so apps fetch the new one. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@500&family=Plus+Jakarta+Sans:wght@800&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Plus+Jakarta+Sans:wght@800&display=block" rel="stylesheet">
 <style>
   html, body { margin: 0; }
-  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: "Plus Jakarta Sans", sans-serif; }
-  .grid { position: absolute; inset: 0 0 0 auto; width: 300px; display: grid;
-    grid-template-columns: repeat(10, 24px); grid-auto-rows: 24px; gap: 4px; padding: 6px; justify-content: end;
-    -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 75%); mask-image: linear-gradient(to right, transparent 5%, #000 75%); }
-  .grid i { border-radius: 3px; background: #a3e635; }
-  .content { position: absolute; left: 88px; top: 88px; bottom: 80px; display: flex; flex-direction: column; }
-  .mark { display: flex; align-items: center; gap: 2px; color: #a3e635; font-weight: 800; font-size: 84px; letter-spacing: -0.04em; line-height: 1; }
-  .mark svg { width: 58px; height: 58px; margin-top: 12px; }
-  h1 { margin: auto 0 0; font-size: 104px; line-height: 1.2; letter-spacing: -0.04em; font-weight: 800; }
-  h1 em { font-style: normal; color: #0a0a0a; background: #a3e635; padding: 0 10px; border-radius: 6px; line-height: 1; }
-  .hand { margin: 22px 0 0; font-family: "Caveat Brush", cursive; font-size: 38px; color: #a3e635; }
-  .url { position: absolute; right: 88px; bottom: 80px; font-family: Inter, sans-serif; font-weight: 500; font-size: 26px; color: #a1a1aa; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; color: #fafafa; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; }
+  .mark { position: absolute; left: 64px; top: 62px; display: flex; align-items: center; gap: 2px; color: #a3e635; font-size: 60px; letter-spacing: -0.04em; line-height: 1; }
+  .mark svg { width: 42px; height: 42px; margin-top: 9px; }
+  h1 { position: absolute; left: 64px; top: 190px; margin: 0; font-size: 92px; line-height: 1.06; letter-spacing: -0.045em; }
+  h1 em { font-style: normal; color: #a3e635; }
+  .hand { position: absolute; left: 64px; bottom: 58px; margin: 0; font: 36px "Caveat Brush", cursive; color: #a3e635; }
+  #week { position: absolute; left: 610px; top: 62px; }
+  .day { font-size: 17px; fill: #3f6212; }
+  .chore { font-size: 28px; letter-spacing: -0.025em; fill: #0a0a0a; }
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="grid" id="grid"></div>
-  <div class="content">
-    <div class="mark">fwd<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
-    <h1>What's eating<br><em>your week?</em></h1>
-    <p class="hand">Small apps to grow and get time back →</p>
-  </div>
+  <div class="mark">fwd<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+  <h1>What's<br><em>eating</em><br>your week?</h1>
+  <p class="hand">Small apps to grow and get time back →</p>
+  <svg id="week" width="526" height="510"></svg>
 </div>
 <script>
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const grid = document.getElementById("grid");
-  for (let i = 0; i < 10 * 22; i++) {
-    const cell = document.createElement("i"); const r = rnd();
-    cell.style.opacity = r > 0.9 ? 0.85 : r > 0.75 ? 0.45 : r > 0.5 ? 0.16 : 0.06;
-    grid.appendChild(cell);
-  }
+  // Monday to Friday, each day bitten further than the last. The number is where the bite starts.
+  const days = [["MON", "Forwarding receipts", 498], ["TUE", "Digging to-dos out of email", 455], ["WED", "Checking what AI wrote", 395], ["THU", "Guessing at SEO", 325], ["FRI", "Finding that tab", 275]];
+  const H = 92, GAP = 12;
+  document.getElementById("week").innerHTML = days.map(([day, chore, x], i) => {
+    const y = i * (H + GAP);
+    const bites = [[12, 8, 28], [4, 45, 25], [14, 82, 27]].map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="black"/>`).join("");
+    const crumbs = x > 470 ? "" : [[22, 40, 4.5], [38, 62, 3], [16, 66, 2.5]].map(([dx, dy, r]) => `<circle cx="${x + dx}" cy="${y + dy}" r="${r}" fill="#a3e635"/>`).join("");
+    return `<rect x="1" y="${y + 1}" width="524" height="${H - 2}" rx="17" fill="none" stroke="#333" stroke-width="2" stroke-dasharray="5 7"/>
+      <mask id="m${i}"><rect y="${y}" width="526" height="${H}" fill="white"/>${bites}<rect x="${x + 4}" y="${y}" width="526" height="${H}" fill="black"/></mask>
+      <rect y="${y}" width="526" height="${H}" rx="17" fill="#a3e635" mask="url(#m${i})"/>
+      <text class="day" x="22" y="${y + 33}">${day}</text><text class="chore" x="22" y="${y + 68}">${chore}</text>${crumbs}`;
+  }).join("");
 </script>
 </body>
 </html>
