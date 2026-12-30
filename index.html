@@ -162,13 +162,14 @@
         </form>
       </div>
     </div>
+    <!-- shipped.js replaces these with each app's newest change from fwdbuilder.com/changelog. They show when it can't be reached. -->
     <ul class="shipped-list">
-        <li><time datetime="2026-12-29">Dec 29</time><img src="assets/logos/wmojito.svg" alt="" width="32" height="32"><p><strong>wmojito</strong> See which pages, sources, countries, devices and Google searches bring each site its visits</p></li>
-        <li><time datetime="2026-12-29">Dec 29</time><img src="assets/logos/fwdpublish.svg" alt="" width="32" height="32"><p><strong>fwdpublish</strong> Your plan for the week opens on the one task to do now, with the rest in a short list</p></li>
-        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/fwdhomestudio.svg" alt="" width="32" height="32"><p><strong>fwdhomestudio</strong> Decisions: put suppliers' quotes side by side, choose one, and keep the reason why</p></li>
-        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/fwdbuilder-light.svg" alt="" width="32" height="32"><p><strong>fwdbuilder</strong> Type an idea in one line, and it's added to the right app's roadmap</p></li>
-        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/iesto.png" alt="" width="32" height="32"><p><strong>iesto</strong> Compare up to 8 ETFs side by side, up from 6</p></li>
-        <li><time datetime="2026-12-27">Dec 27</time><img src="assets/logos/fwdsignal.svg" alt="" width="32" height="32"><p><strong>fwdsignal</strong> Keep a bill's documents with it: link files from Dropbox or anywhere else</p></li>
+        <li><time datetime="2026-12-29">Dec 29</time><img src="assets/logos/wmojito.svg" alt="" width="32" height="32"><p><strong>wmojito</strong> <a href="https://fwdbuilder.com/changelog/wmojito#2026-12-29-1" target="_blank" rel="noopener" data-umami-event="changelog-wmojito">See where visits come from</a></p></li>
+        <li><time datetime="2026-12-29">Dec 29</time><img src="assets/logos/fwdpublish.svg" alt="" width="32" height="32"><p><strong>fwdpublish</strong> <a href="https://fwdbuilder.com/changelog/fwdpublish#2026-12-29-1" target="_blank" rel="noopener" data-umami-event="changelog-fwdpublish">Your week opens on the one task to do now</a></p></li>
+        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/fwdbuilder-light.svg" alt="" width="32" height="32"><p><strong>fwdbuilder</strong> <a href="https://fwdbuilder.com/changelog#2026-12-28-1" target="_blank" rel="noopener" data-umami-event="changelog-fwdbuilder">Ideas in one line</a></p></li>
+        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/fwdhomestudio.svg" alt="" width="32" height="32"><p><strong>fwdhomestudio</strong> <a href="https://fwdbuilder.com/changelog/fwdhomestudio#2026-12-28-1" target="_blank" rel="noopener" data-umami-event="changelog-fwdhomestudio">Compare quotes side by side</a></p></li>
+        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/fwdsignal.svg" alt="" width="32" height="32"><p><strong>fwdsignal</strong> <a href="https://fwdbuilder.com/changelog/fwdsignal#2026-12-28-1" target="_blank" rel="noopener" data-umami-event="changelog-fwdsignal">Rename a project from its own page</a></p></li>
+        <li><time datetime="2026-12-28">Dec 28</time><img src="assets/logos/iesto.png" alt="" width="32" height="32"><p><strong>iesto</strong> <a href="https://fwdbuilder.com/changelog/iesto#2026-12-28-1" target="_blank" rel="noopener" data-umami-event="changelog-iesto">Compare up to 8 ETFs at once</a></p></li>
     </ul>
   </section>
 
@@ -190,12 +191,6 @@
 </div>
 
 <script src="newsletter.js" defer></script>
-<script>
-  // "This week" only while it's true: the newest entry is at most 7 days old.
-  (function () {
-    var newest = document.querySelector('.shipped-list time');
-    if (Date.now() - new Date(newest.dateTime + 'T12:00:00') > 8 * 864e5) document.getElementById('shipped-title').textContent = 'Shipped lately';
-  })();
-</script>
+<script src="shipped.js" defer></script>
 </body>
 </html>
