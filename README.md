@@ -3,7 +3,7 @@
 Growth and productivity toolkit by **fwdworks**. Plain static site: no build step.
 
 - `index.html` is the home page: a question, the apps by job, the app icons, and what shipped this week. Copy an `<li class="job">` to add an app. Prices live on each app's own site: here, only what's free, open or by invite.
-- "Shipped this week" is picked by hand, newest first. When the newest entry is over a week old, its title becomes "Shipped lately" by itself.
+- "Shipped this week" shows each app's newest change, read by `shipped.js` from fwdbuilder.com/changelog/latest.json and linked to that app's changelog. The rows in `index.html` show when it can't be reached: refresh them now and then. When the newest change is over a week old, the title becomes "Shipped lately" by itself. A new app also needs its logo in `shipped.js`.
 - `home.css` styles the home page only. `theme.js` is the light and dark switch, on every page; without a choice, the device decides.
 - `about/index.html` is Martin's story, how we work and the build log. The story matches fwdbuilder.com/about.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).

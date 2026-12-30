@@ -57,6 +57,13 @@
 .shipped-list img { width: 2rem; height: 2rem; border-radius: 0.5rem; object-fit: contain; }
 .shipped-list p { margin: 0; }
 .shipped-list strong { margin-right: 0.3rem; }
+/* the change's link covers the whole row */
+.shipped-list li { position: relative; }
+.shipped-list a { text-decoration: none; }
+.shipped-list a::after { content: ""; position: absolute; inset: 0; }
+.shipped-list li:hover a { text-decoration: underline; text-underline-offset: 0.2em; }
+.shipped-list li:has(a:focus-visible) { outline: 3px solid var(--brand); outline-offset: 2px; }
+.shipped-list a:focus-visible { outline: none; }
 
 /* ---------- contact ---------- */
 .contact-face { flex: none; width: 5.5rem; height: 5.5rem; border-radius: 50%; background: var(--lime); object-fit: cover; }
