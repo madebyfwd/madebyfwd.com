@@ -6,6 +6,7 @@ Growth and productivity toolkit by **fwdworks**. Plain static site: no build ste
 - "Shipped this week" shows each app's newest change, read by `shipped.js` from fwdbuilder.com/changelog/latest.json and linked to that app's changelog. The rows in `index.html` show when it can't be reached: refresh them now and then. When the newest change is over a week old, the title becomes "Shipped lately" by itself. A new app also needs its logo in `shipped.js`.
 - `home.css` styles the home page only. `theme.js` is the light and dark switch, on every page; without a choice, the device decides.
 - `about/index.html` is Martin's story, how we work and the build log. The story matches fwdbuilder.com/about.
+- `press/index.html` and `press/fr/index.html` are the press kit, in English and French: change the facts in both. They say Wealthsimple acquired the Wealthica technology, on purpose.
 - `styles.css` holds the look (wmojito-overview style: lime marker, hand-drawn underline, Caveat Brush asides).
 - `assets/logos/` holds the app logos.
 
